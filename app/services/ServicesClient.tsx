@@ -101,11 +101,11 @@ export default function ServicesClient({ initialTrainings }: { initialTrainings:
                 onMouseLeave={() => setHoveredCard(null)}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="relative h-52 overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={optimizedSrc(training.image, 828)}
                     alt={training.title}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                   {training.popular && (
