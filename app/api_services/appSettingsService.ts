@@ -12,6 +12,7 @@ export interface HeroSettings {
   highlight?: string
   subtitle?: string
   imageUrl?: string
+  images?: string[]
   primaryCtaLabel?: string
   primaryCtaUrl?: string
   secondaryCtaLabel?: string

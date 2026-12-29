@@ -38,13 +38,12 @@ const Hero = () => {
       .catch(() => {});
   }, []);
 
-  // A custom hero image (set by the admin) replaces the two hardcoded
-  // fallback photos while there aren't yet 2+ services to slide through.
-  const fallbackSlides: Slide[] = heroSettings.imageUrl
-    ? [{ title: '', price: '', image: heroSettings.imageUrl }]
-    : DEFAULT_FALLBACK_SLIDES;
+  // Admin-uploaded hero photos (one or many) take priority over the
+  // services slideshow and the hardcoded fallback photos.
+  const customImages = heroSettings.images?.length ? heroSettings.images : heroSettings.imageUrl ? [heroSettings.imageUrl] : [];
+  const customSlides: Slide[] = customImages.map((image) => ({ title: '', price: '', image }));
 
-  const slides = trainings.length >= 2 ? toSlides(trainings) : fallbackSlides;
+  const slides = customSlides.length > 0 ? customSlides : trainings.length >= 2 ? toSlides(trainings) : DEFAULT_FALLBACK_SLIDES;
   const totalSlides = slides.length;
 
   useEffect(() => {

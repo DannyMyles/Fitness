@@ -1,9 +1,145 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUp, CheckCircle2, Mail, Plus, Send, Trash2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUp, CheckCircle2, Image as ImageIcon, Loader2, Mail, Plus, Send, Trash2, Upload } from 'lucide-react'
 import { AppSettings, SiteSettings, TitledText, adminKit } from './api'
 import { Button, Card, ErrorState, Field, ListInput, PageTitle, SkeletonRows, cx, inputClass, toast } from './ui'
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+/** A settings photo slot: shows the current image and uploads a replacement from disk. */
+function ImageField({ label, hint, value, onChange, className }: { label: string; hint?: string; value?: string; onChange: (url: string) => void; className?: string }) {
+  const [uploading, setUploading] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const onFile = async (file: File) => {
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast('Image is too large — 5MB max.', 'error')
+      return
+    }
+    setUploading(true)
+    try {
+      const url = await adminKit.uploadImage(file)
+      onChange(url)
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Upload failed', 'error')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  return (
+    <Field label={label} hint={hint ?? 'JPG, PNG or WebP, up to 5MB'} className={className}>
+      <div className="flex items-center gap-3">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+          {value ? <img src={value} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="h-6 w-6 text-gray-300" />}
+        </div>
+        <div className="flex flex-1 flex-wrap items-center gap-2">
+          <Button type="button" size="sm" variant="secondary" loading={uploading} onClick={() => inputRef.current?.click()}>
+            <Upload className="h-3.5 w-3.5" /> {value ? 'Replace photo' : 'Upload photo'}
+          </Button>
+          {value && (
+            <Button type="button" size="sm" variant="ghost" className="text-red-600 hover:bg-red-50" onClick={() => onChange('')}>
+              Remove
+            </Button>
+          )}
+        </div>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            e.target.value = ''
+            if (file) onFile(file)
+          }}
+        />
+      </div>
+    </Field>
+  )
+}
+
+/** Several settings photos in one slideshow/gallery — upload many, reorder, remove. */
+function ImageListField({ label, hint, value, onChange, max = 6, className }: { label: string; hint?: string; value: string[]; onChange: (urls: string[]) => void; max?: number; className?: string }) {
+  const [uploading, setUploading] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const onFiles = async (files: FileList) => {
+    const room = max - value.length
+    const picked = Array.from(files).slice(0, Math.max(0, room))
+    if (picked.length === 0) return
+    const oversize = picked.find((f) => f.size > MAX_IMAGE_BYTES)
+    if (oversize) {
+      toast('Image is too large — 5MB max.', 'error')
+      return
+    }
+    setUploading(true)
+    try {
+      const urls = await Promise.all(picked.map((f) => adminKit.uploadImage(f)))
+      onChange([...value, ...urls])
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Upload failed', 'error')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const remove = (i: number) => onChange(value.filter((_, j) => j !== i))
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d
+    if (j < 0 || j >= value.length) return
+    const next = [...value]
+    ;[next[i], next[j]] = [next[j], next[i]]
+    onChange(next)
+  }
+
+  return (
+    <Field label={label} hint={hint ?? `JPG, PNG or WebP, up to 5MB each — up to ${max} photos`} className={className}>
+      <div className="flex flex-wrap gap-3">
+        {value.map((url, i) => (
+          <div key={url + i} className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+            <img src={url} alt="" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 flex items-center justify-center gap-1 bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded-full bg-white/90 p-1 disabled:opacity-40" aria-label="Move earlier">
+                <ArrowUp className="h-3 w-3" />
+              </button>
+              <button type="button" onClick={() => remove(i)} className="rounded-full bg-white/90 p-1 text-red-600" aria-label="Remove">
+                <Trash2 className="h-3 w-3" />
+              </button>
+              <button type="button" onClick={() => move(i, 1)} disabled={i === value.length - 1} className="rounded-full bg-white/90 p-1 disabled:opacity-40" aria-label="Move later">
+                <ArrowDown className="h-3 w-3" />
+              </button>
+            </div>
+          </div>
+        ))}
+        {value.length < max && (
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            disabled={uploading}
+            className="flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 transition-colors hover:border-accent-400 hover:text-accent-600 disabled:opacity-50"
+          >
+            {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Plus className="h-5 w-5" />}
+            <span className="text-[11px] font-medium">Add</span>
+          </button>
+        )}
+      </div>
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,image/gif"
+        className="hidden"
+        onChange={(e) => {
+          const files = e.target.files
+          e.target.value = ''
+          if (files && files.length) onFiles(files)
+        }}
+      />
+    </Field>
+  )
+}
 
 type Section = 'business' | 'home' | 'pages' | 'about' | 'corporate' | 'booking' | 'email'
 
@@ -200,9 +336,13 @@ export default function SettingsView({ showCorporate = false, pages = [] }: { sh
             <Field label="Second button link" hint="blank = WhatsApp">
               <input {...sub('hero', 'secondaryCtaUrl')} className={inputClass} />
             </Field>
-            <Field label="Hero image" hint="/image.jpg or https://…" className="sm:col-span-2">
-              <input {...sub('hero', 'imageUrl')} className={inputClass} />
-            </Field>
+            <ImageListField
+              label="Hero photos"
+              hint="Shown as a slideshow on the homepage — JPG, PNG or WebP, up to 5MB each, up to 6 photos"
+              value={s.hero?.images ?? []}
+              onChange={(images) => patch('hero', { ...s.hero, images })}
+              className="sm:col-span-2"
+            />
             <Field label="Short selling points" className="sm:col-span-2">
               <ListInput value={s.hero?.perks ?? []} onChange={(v) => patch('hero', { ...s.hero, perks: v })} max={6} placeholder="e.g. Groups welcome" />
             </Field>
@@ -233,11 +373,7 @@ export default function SettingsView({ showCorporate = false, pages = [] }: { sh
                     <input value={value.highlight ?? ''} onChange={(e) => setPage('highlight', e.target.value)} maxLength={80} className={inputClass} />
                   </Field>
                 )}
-                {pg.image && (
-                  <Field label="Banner image" hint="/image.jpg or https://…">
-                    <input value={value.imageUrl ?? ''} onChange={(e) => setPage('imageUrl', e.target.value)} className={inputClass} />
-                  </Field>
-                )}
+                {pg.image && <ImageField label="Banner image" value={value.imageUrl} onChange={(url) => setPage('imageUrl', url)} />}
                 <Field label="Intro text" className="sm:col-span-2">
                   <textarea rows={2} value={value.subtitle ?? ''} onChange={(e) => setPage('subtitle', e.target.value)} maxLength={400} className={inputClass} />
                 </Field>
@@ -267,9 +403,7 @@ export default function SettingsView({ showCorporate = false, pages = [] }: { sh
             <Field label="Our story" hint="separate paragraphs with a blank line">
               <textarea rows={7} maxLength={6000} {...sub('about', 'story')} className={inputClass} />
             </Field>
-            <Field label="Banner image" hint="/image.jpg or https://…">
-              <input {...sub('about', 'imageUrl')} className={inputClass} />
-            </Field>
+            <ImageField label="Banner image" value={s.about?.imageUrl} onChange={(url) => patch('about', { ...s.about, imageUrl: url })} />
           </Card>
           <TitledListEditor title="Values" items={s.values ?? []} onChange={(v) => patch('values', v)} max={9} />
           <TeamEditor items={s.team ?? []} onChange={(v) => patch('team', v)} />
@@ -284,9 +418,7 @@ export default function SettingsView({ showCorporate = false, pages = [] }: { sh
           <Field label="Introduction" className="sm:col-span-2">
             <textarea rows={3} maxLength={600} {...sub('corporate', 'subtitle')} className={inputClass} />
           </Field>
-          <Field label="Image" hint="/image.jpg or https://…">
-            <input {...sub('corporate', 'imageUrl')} className={inputClass} />
-          </Field>
+          <ImageField label="Image" value={s.corporate?.imageUrl} onChange={(url) => patch('corporate', { ...s.corporate, imageUrl: url })} />
           <Field label="Always quote from this many people" hint="larger groups skip fixed prices">
             <input
               type="number"
@@ -479,9 +611,7 @@ function TeamEditor({ items, onChange }: { items: Member[]; onChange: (v: Member
               <Field label="Bio" className="sm:col-span-2">
                 <textarea rows={3} value={m.bio} onChange={(e) => ops.update(i, { bio: e.target.value })} maxLength={600} className={inputClass} />
               </Field>
-              <Field label="Photo" hint="/photo.jpg or https://…">
-                <input value={m.imageUrl ?? ''} onChange={(e) => ops.update(i, { imageUrl: e.target.value })} className={inputClass} />
-              </Field>
+              <ImageField label="Photo" value={m.imageUrl} onChange={(url) => ops.update(i, { imageUrl: url })} />
               <Field label="Specialities">
                 <ListInput value={m.expertise ?? []} onChange={(v) => ops.update(i, { expertise: v })} max={8} placeholder="e.g. Yoga" />
               </Field>

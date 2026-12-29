@@ -229,7 +229,7 @@ export interface TitledText {
 
 export interface SiteSettings {
   brand?: { primaryColor?: string; secondaryColor?: string; logoUrl?: string }
-  hero?: { eyebrow?: string; title?: string; highlight?: string; subtitle?: string; imageUrl?: string; primaryCtaLabel?: string; primaryCtaUrl?: string; secondaryCtaLabel?: string; secondaryCtaUrl?: string; perks?: string[] }
+  hero?: { eyebrow?: string; title?: string; highlight?: string; subtitle?: string; imageUrl?: string; images?: string[]; primaryCtaLabel?: string; primaryCtaUrl?: string; secondaryCtaLabel?: string; secondaryCtaUrl?: string; perks?: string[] }
   social?: Partial<Record<'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'x' | 'linkedin', string>>
   hours?: string
   secondaryEmail?: string
@@ -314,6 +314,13 @@ export const adminKit = {
   saveSettings: (body: Partial<Omit<AppSettings, 'key' | 'emailConfigured' | 'settings'>> & { settings?: SiteSettings }) =>
     call<AppSettings & { message: string }>('app', json('PUT', body)),
   testEmail: (to: string) => call<EmailOutcome>('app/test-email', json('POST', { to })),
+  // Uploads a settings photo (hero, page banner, about, team, corporate) and
+  // returns its URL, ready to save into the relevant imageUrl field.
+  uploadImage: (file: File) => {
+    const form = new FormData()
+    form.append('image', file)
+    return call<{ url: string }>('app/image', { method: 'POST', body: form }).then((r) => r.url)
+  },
 
   emails: (params: { status?: string; q?: string; page?: number; pageSize?: number }) =>
     call<{ emails: EmailLogRow[]; total: number; page: number; pageSize: number; configured: boolean }>(`admin/emails${qs(params)}`),
