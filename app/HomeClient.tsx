@@ -311,11 +311,11 @@ export default function HomeClient() {
                   key={training.id}
                   className="card-fitness overflow-hidden group flex flex-col"
                 >
-                  <div className="relative h-48 overflow-hidden bg-[#1F1F1F]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#1F1F1F]">
                     <img
                       src={training.image}
                       alt={training.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover object-[center_20%] group-hover:scale-110 transition-transform duration-500"
                     />
                     {training.popular && (
                       <span className="badge absolute top-3 right-3 bg-[#0E0E0E]/90 px-2 py-1">

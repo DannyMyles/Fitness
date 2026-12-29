@@ -64,7 +64,7 @@ const Hero = () => {
           key={i}
           src={s.image}
           alt={s.title}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${
             i === slideIndex % totalSlides ? 'opacity-100' : 'opacity-0'
           }`}
         />
