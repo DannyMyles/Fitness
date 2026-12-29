@@ -72,40 +72,40 @@ const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 
-      <div className="relative z-10 flex h-full items-center">
+      <div className="relative z-10 flex h-full items-center pt-20 pb-12 md:pt-0 md:pb-0">
         <div className="container-fitness">
-          <div className="max-w-xl">
+          <div className="max-w-3xl">
             <div className="enter-up badge !text-fitness-primary-light">
               {heroSettings.eyebrow || 'Personal Training in Nairobi'}
             </div>
-            <h1 className="enter-up mt-5 font-display text-5xl font-extrabold uppercase italic leading-[0.98] tracking-tight text-white sm:text-6xl">
+            <h1 className="enter-up mt-6 font-display text-6xl font-extrabold uppercase italic leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-8xl">
               {heroSettings.title || 'Train How'}<br />
               <span className="text-fitness-primary">{heroSettings.highlight || 'You Want'}</span>
             </h1>
-            <p className="enter-up mt-5 max-w-md text-base text-gray-300" style={{ animationDelay: '0.1s' }}>
+            <p className="enter-up mt-6 max-w-xl text-lg text-gray-300 sm:text-xl" style={{ animationDelay: '0.1s' }}>
               {heroSettings.subtitle || 'Strength, fat-loss and performance coaching built around your body, your schedule and your goals — in-person or online.'}
             </p>
 
-            <div className="enter-up mt-8 flex flex-wrap gap-4" style={{ animationDelay: '0.2s' }}>
+            <div className="enter-up mt-10 flex flex-wrap gap-4" style={{ animationDelay: '0.2s' }}>
               {isPrimaryExternal ? (
-                <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
-                  {heroSettings.primaryCtaLabel || 'Join Today'} <ArrowRight size={16} />
+                <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="btn-primary !px-8 !py-4 !text-base inline-flex items-center gap-2">
+                  {heroSettings.primaryCtaLabel || 'Join Today'} <ArrowRight size={18} />
                 </a>
               ) : (
-                <Link href={primaryHref} className="btn-primary inline-flex items-center gap-2">
-                  {heroSettings.primaryCtaLabel || 'Join Today'} <ArrowRight size={16} />
+                <Link href={primaryHref} className="btn-primary !px-8 !py-4 !text-base inline-flex items-center gap-2">
+                  {heroSettings.primaryCtaLabel || 'Join Today'} <ArrowRight size={18} />
                 </Link>
               )}
-              <Link href={heroSettings.secondaryCtaUrl || '/services'} className="btn-outline-light">
+              <Link href={heroSettings.secondaryCtaUrl || '/services'} className="btn-outline-light !px-8 !py-4 !text-base">
                 {heroSettings.secondaryCtaLabel || 'View Programs'}
               </Link>
             </div>
 
             {(slide.title || slide.price) && (
-              <div className="enter-up mt-10 flex items-center gap-6 border-t border-white/15 pt-6" style={{ animationDelay: '0.3s' }}>
+              <div className="enter-up mt-8 flex items-center gap-6 border-t border-white/15 pt-6" style={{ animationDelay: '0.3s' }}>
                 <div>
-                  <p className="font-display text-2xl font-extrabold text-white">{slide.price}</p>
-                  <p className="text-sm text-gray-400">{slide.title}</p>
+                  <p className="font-display text-3xl font-extrabold text-white">{slide.price}</p>
+                  <p className="text-base text-gray-400">{slide.title}</p>
                 </div>
               </div>
             )}
