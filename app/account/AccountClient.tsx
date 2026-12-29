@@ -11,17 +11,17 @@ import { eventService, MyRegistration } from '@/app/api_services/eventService';
 import { Order, OrderStatus } from '@/types/commerce';
 
 const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-blue-100 text-blue-800',
-  shipped: 'bg-purple-100 text-purple-800',
-  delivered: 'bg-green-100 text-green-800',
-  cancelled: 'bg-red-100 text-red-800',
+  pending: 'bg-yellow-500/15 text-yellow-400',
+  confirmed: 'bg-blue-500/15 text-blue-400',
+  shipped: 'bg-purple-500/15 text-purple-400',
+  delivered: 'bg-green-500/15 text-green-400',
+  cancelled: 'bg-red-500/15 text-red-400',
 };
 
 const TICKET_STATUS_STYLES: Record<MyRegistration['status'], string> = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-green-100 text-green-800',
-  cancelled: 'bg-red-100 text-red-800',
+  pending: 'bg-yellow-500/15 text-yellow-400',
+  confirmed: 'bg-green-500/15 text-green-400',
+  cancelled: 'bg-red-500/15 text-red-400',
 };
 
 const TICKET_STATUS_LABELS: Record<MyRegistration['status'], string> = {
@@ -87,23 +87,20 @@ export default function AccountClient() {
         subtitle={`Welcome back${session?.user?.name ? `, ${session.user.name}` : ''} — here's your order and ticket history.`}
       />
 
-      <section className="pt-10 bg-white">
+      <section className="py-10 bg-[#0E0E0E]">
         <div className="container mx-auto px-4 max-w-4xl flex justify-end">
           <button
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm font-medium text-gray-600 hover:border-fitness-primary hover:text-fitness-primary transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-white/15 text-sm font-medium text-gray-300 hover:border-fitness-primary hover:text-fitness-primary transition-colors"
           >
             <LogOut size={16} />
             Log Out
           </button>
         </div>
-      </section>
-
-      <section className="py-10 bg-white">
-        <div className="container mx-auto px-4 max-w-4xl space-y-16">
+        <div className="container mx-auto px-4 max-w-4xl space-y-16 mt-10">
           {loading ? (
             <div className="flex justify-center py-20">
-              <Loader2 size={32} className="animate-spin text-gray-300" />
+              <Loader2 size={32} className="animate-spin text-gray-600" />
             </div>
           ) : error ? (
             <EmptyState
@@ -116,7 +113,7 @@ export default function AccountClient() {
             <>
               {/* Orders */}
               <div>
-                <h2 className="text-2xl font-bold text-fitness-dark mb-6 flex items-center gap-2">
+                <h2 className="text-2xl font-extrabold uppercase italic text-white mb-6 flex items-center gap-2">
                   <Package size={24} className="text-fitness-primary" />
                   My Orders
                 </h2>
@@ -130,24 +127,24 @@ export default function AccountClient() {
                 ) : (
                   <div className="space-y-4">
                     {orders.map((order) => (
-                      <div key={order.id} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-card">
+                      <div key={order.id} className="bg-[#161616] border border-white/10 p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                           <div>
-                            <p className="font-semibold text-fitness-dark">{order.orderNumber}</p>
+                            <p className="font-semibold text-white">{order.orderNumber}</p>
                             <p className="text-sm text-gray-500">{formatDate(order.createdAt)}</p>
                           </div>
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${ORDER_STATUS_STYLES[order.status]}`}>
+                          <span className={`px-3 py-1 text-xs font-semibold ${ORDER_STATUS_STYLES[order.status]}`}>
                             {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                           </span>
                         </div>
-                        <div className="text-sm text-gray-600 mb-3">
+                        <div className="text-sm text-gray-400 mb-3">
                           {order.items.map((item) => (
                             <p key={item.id}>
                               {item.name} × {item.quantity}
                             </p>
                           ))}
                         </div>
-                        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div className="flex items-center justify-between pt-3 border-t border-white/10">
                           <span className="text-sm text-gray-500">
                             Payment: {order.paymentStatus.charAt(0).toUpperCase() + order.paymentStatus.slice(1)}
                           </span>
@@ -161,7 +158,7 @@ export default function AccountClient() {
 
               {/* Event Tickets */}
               <div>
-                <h2 className="text-2xl font-bold text-fitness-dark mb-6 flex items-center gap-2">
+                <h2 className="text-2xl font-extrabold uppercase italic text-white mb-6 flex items-center gap-2">
                   <Ticket size={24} className="text-fitness-primary" />
                   My Event Tickets
                 </h2>
@@ -175,28 +172,28 @@ export default function AccountClient() {
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {tickets.map((ticket) => (
-                      <div key={ticket.id} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-card">
+                      <div key={ticket.id} className="bg-[#161616] border border-white/10 overflow-hidden">
                         {ticket.event.image && (
-                          <div className="h-32 bg-gray-100">
+                          <div className="h-32 bg-[#1F1F1F]">
                             <img src={ticket.event.image} alt={ticket.event.title} className="w-full h-full object-cover" />
                           </div>
                         )}
                         <div className="p-5">
                           <div className="flex items-start justify-between gap-2 mb-2">
-                            <h3 className="font-semibold text-fitness-dark">{ticket.event.title}</h3>
-                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${TICKET_STATUS_STYLES[ticket.status]}`}>
+                            <h3 className="font-semibold text-white">{ticket.event.title}</h3>
+                            <span className={`px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${TICKET_STATUS_STYLES[ticket.status]}`}>
                               {TICKET_STATUS_LABELS[ticket.status]}
                             </span>
                           </div>
-                          <p className="text-sm text-gray-600 flex items-center gap-1.5 mb-1">
+                          <p className="text-sm text-gray-400 flex items-center gap-1.5 mb-1">
                             <Calendar size={14} />
                             {formatDate(ticket.event.date)} · {ticket.event.time}
                           </p>
-                          <p className="text-sm text-gray-600 flex items-center gap-1.5 mb-3">
+                          <p className="text-sm text-gray-400 flex items-center gap-1.5 mb-3">
                             <MapPin size={14} />
                             {ticket.event.location}
                           </p>
-                          <p className="text-xs font-mono text-gray-400">{ticket.ticketNumber}</p>
+                          <p className="text-xs font-mono text-gray-500">{ticket.ticketNumber}</p>
                         </div>
                       </div>
                     ))}

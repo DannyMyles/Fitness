@@ -7,7 +7,7 @@ import { useSession, signOut } from 'next-auth/react';
 import { Toaster } from 'react-hot-toast';
 import {
   LayoutDashboard, Users, ShoppingBag, FileText,
-  LogOut, Menu, X, Dumbbell, ShoppingCart, Loader2, Tags, Calendar, Image as ImageIcon, Home, Mail, Quote
+  LogOut, Menu, X, Dumbbell, ShoppingCart, Loader2, Tags, Calendar, Image as ImageIcon, Home, Mail, Quote, Settings
 } from 'lucide-react';
 
 const sidebarLinks = [
@@ -22,6 +22,7 @@ const sidebarLinks = [
   { icon: Quote, label: 'Testimonials', href: '/admin/blog/testimonials' },
   { icon: ImageIcon, label: 'Gallery', href: '/admin/gallery' },
   { icon: Mail, label: 'Newsletter', href: '/admin/newsletter' },
+  { icon: Settings, label: 'Site Settings', href: '/admin/settings' },
 ];
 
 export default function AdminLayout({

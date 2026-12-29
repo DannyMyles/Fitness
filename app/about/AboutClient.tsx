@@ -1,19 +1,37 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Target, Users, Award, Clock, CheckCircle, Dumbbell, Heart, Zap, ArrowRight } from 'lucide-react';
+import { Target, Users, Award, Dumbbell, Heart, Zap, ArrowRight, Quote, Star } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageHero from '@/components/ui/PageHero';
 import CtaSection from '@/components/ui/CtaSection';
+import { appSettingsService, TeamMember } from '@/app/api_services/appSettingsService';
+import { usePageBanner } from '@/app/lib/usePageBanner';
+
+const DEFAULT_STORY_IMAGE = '/images/026.JPG';
 
 export default function AboutClient() {
   const [animatedStats, setAnimatedStats] = useState({
-    clients: 0,
     years: 0,
-    certifications: 0,
-    success: 0
+    clients: 0,
+    programs: 0,
+    rating: 0
   });
+  const [storyImage, setStoryImage] = useState(DEFAULT_STORY_IMAGE);
+  const [team, setTeam] = useState<TeamMember[]>([]);
+  const banner = usePageBanner('about');
+
+  useEffect(() => {
+    appSettingsService
+      .getPublic()
+      .then((info) => {
+        const url = info.settings?.about?.imageUrl;
+        if (url) setStoryImage(url);
+        setTeam(info.settings?.team || []);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     // Animate stats on scroll
@@ -43,10 +61,10 @@ export default function AboutClient() {
 
     const interval = setInterval(() => {
       setAnimatedStats(prev => ({
-        clients: Math.min(prev.clients + 2, 100),
-        years: Math.min(prev.years + 0.2, 10),
-        certifications: Math.min(prev.certifications + 0.1, 2),
-        success: Math.min(prev.success + 2, 98)
+        years: Math.min(prev.years + 10 / steps, 10),
+        clients: Math.min(prev.clients + 100 / steps, 100),
+        programs: Math.min(prev.programs + 6 / steps, 6),
+        rating: Math.min(prev.rating + 4.9 / steps, 4.9)
       }));
     }, stepDuration);
 
@@ -54,10 +72,10 @@ export default function AboutClient() {
   };
 
   const stats = [
-    { icon: Users, key: 'clients' as const, label: 'Clients Transformed', suffix: '+' },
-    { icon: Clock, key: 'years' as const, label: 'Years Experience', suffix: '' },
-    { icon: Award, key: 'certifications' as const, label: 'Certifications', suffix: '' },
-    { icon: Target, key: 'success' as const, label: 'Success Rate', suffix: '%' }
+    { icon: Award, key: 'years' as const, label: 'Years Experience', format: (v: number) => `${Math.round(v)}` },
+    { icon: Users, key: 'clients' as const, label: 'Clients Trained', format: (v: number) => `${Math.round(v)}+` },
+    { icon: Dumbbell, key: 'programs' as const, label: 'Training Programs', format: (v: number) => `${Math.round(v)}+` },
+    { icon: Star, key: 'rating' as const, label: 'Average Rating', format: (v: number) => `${v.toFixed(1)}/5` }
   ];
 
   const values = [
@@ -87,29 +105,29 @@ export default function AboutClient() {
     <div className="pt-0">
       {/* Hero Section */}
       <PageHero
-        badge="Certified Personal Trainer"
+        badge={banner.eyebrow || 'Certified Personal Trainer'}
         badgeIcon={Award}
-        title="About Marksila254"
-        subtitle="Passionate about helping people transform their lives through fitness, proper nutrition, and sustainable lifestyle changes."
+        title={banner.title || 'About Marksila254'}
+        subtitle={banner.subtitle || 'Passionate about helping people transform their lives through fitness, proper nutrition, and sustainable lifestyle changes.'}
+        imageUrl={banner.imageUrl}
       />
 
       {/* Stats Section */}
-      <section id="stats-section" className="py-16 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section id="stats-section" className="py-16 section-tint">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
-              <div 
+              <div
                 key={index}
-                className="text-center p-6 bg-white rounded-2xl shadow-soft hover:shadow-fitness transition-all duration-500 hover:-translate-y-2"
+                className="text-center p-6 bg-[#0E0E0E] border border-white/10 hover:border-fitness-primary transition-colors duration-300"
               >
-                <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-fitness-primary/20 to-fitness-primary-dark/20 flex items-center justify-center`}>
-                  <stat.icon size={28} className="text-fitness-primary" />
+                <div className="icon-box mx-auto mb-4">
+                  <stat.icon size={28} />
                 </div>
-                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-                  {Math.round(animatedStats[stat.key])}
-                  {stat.suffix}
+                <div className="text-3xl md:text-4xl font-display font-bold text-white mb-2">
+                  {stat.format(animatedStats[stat.key])}
                 </div>
-                <div className="text-gray-600">{stat.label}</div>
+                <div className="text-gray-400">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -117,58 +135,56 @@ export default function AboutClient() {
       </section>
 
       {/* My Story Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="relative enter-left">
-              <div className="relative rounded-3xl overflow-hidden shadow-fitness-lg">
+              {/* Offset solid block behind the photo — a stacked, hard-edged frame */}
+              <div className="absolute -bottom-3 -right-3 w-full h-full bg-fitness-primary" aria-hidden />
+              <div className="relative overflow-hidden border-4 border-white/10">
                 <Image
-                  src="/images/026.JPG"
+                  src={storyImage}
                   alt="Fitness Trainer"
                   width={600}
                   height={750}
+                  unoptimized={storyImage !== DEFAULT_STORY_IMAGE}
                   className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 to-transparent"></div>
               </div>
-              
+
               {/* Experience Badge */}
-              <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark text-white rounded-2xl p-6 shadow-fitness-lg transform hover:scale-105 transition-all duration-500 animate-bounce-slow">
+              <div className="absolute -bottom-3 -left-3 bg-[#161616] border border-white/10 p-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-white/20 rounded-xl">
-                    <Award size={28} />
+                  <div className="p-3 bg-fitness-primary">
+                    <Award size={28} className="text-white" />
                   </div>
                   <div>
-                    <div className="text-3xl font-bold">10</div>
-                    <div className="text-sm text-white/90">Years Experience</div>
+                    <div className="text-3xl font-bold text-white">10</div>
+                    <div className="text-sm text-white/60">Years Experience</div>
                   </div>
                 </div>
               </div>
-
-              {/* Decorative elements */}
-              <div className="absolute -top-6 -left-6 w-24 h-24 bg-gradient-to-br from-fitness-primary/20 to-fitness-primary-dark/20 rounded-full blur-2xl"></div>
             </div>
 
             <div className="space-y-6 enter-right">
-              <div className="inline-flex items-center gap-2 badge">
-                <Zap size={16} />
-                <span>My Fitness Journey</span>
+              <div className="badge">
+                My Fitness Journey
               </div>
-              
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                Transforming Lives Through <span className="text-gradient-mixed">Fitness</span>
+
+              <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+                Transforming Lives Through <span className="text-fitness-primary">Fitness</span>
               </h2>
-              
-              <div className="space-y-4 text-gray-800 leading-relaxed">
+
+              <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
-                  I started my fitness journey over a decade ago, driven by a personal transformation 
-                  that changed my life. What began as a personal quest for better health quickly 
+                  I started my fitness journey over a decade ago, driven by a personal transformation
+                  that changed my life. What began as a personal quest for better health quickly
                   turned into a passion for helping others achieve their goals.
                 </p>
                 <p>
-                  Through years of dedicated study, certification, and hands-on experience, I've 
-                  developed training methodologies that deliver real results. My approach combines 
-                  scientific training principles with practical nutrition guidance to create 
+                  Through years of dedicated study, certification, and hands-on experience, I've
+                  developed training methodologies that deliver real results. My approach combines
+                  scientific training principles with practical nutrition guidance to create
                   sustainable lifestyle changes.
                 </p>
                 <p>
@@ -188,39 +204,94 @@ export default function AboutClient() {
         </div>
       </section>
 
+      {/* Quote Band */}
+      <section className="relative bg-fitness-dark py-16 md:py-20 overflow-hidden">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/90" aria-hidden />
+        <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+          <Quote size={40} className="text-fitness-primary mx-auto mb-6 opacity-60" />
+          <p className="text-xl md:text-2xl font-display font-medium text-white leading-relaxed">
+            I don't just coach workouts — I build habits that outlast the program. That's the difference between a quick fix and a real transformation.
+          </p>
+          <p className="mt-6 text-fitness-primary-light font-semibold">— Marksila254</p>
+        </div>
+      </section>
+
+      {/* Team Section — only shown once the admin has added team members */}
+      {team.length > 0 && (
+        <section className="py-20 bg-[#0E0E0E]">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <div className="badge justify-center mb-4">
+                The Team
+              </div>
+              <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+                Meet The <span className="text-fitness-primary">Team</span>
+              </h2>
+              <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+                The people behind your training and coaching experience.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {team.map((member, index) => (
+                <div key={index} className="feature-card group">
+                  {member.imageUrl && (
+                    <div className="relative -mx-8 -mt-8 mb-6 h-56 overflow-hidden">
+                      <Image
+                        src={member.imageUrl}
+                        alt={member.name || 'Team member'}
+                        fill
+                        unoptimized
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  )}
+                  <h3 className="text-xl font-semibold text-white mb-1">{member.name}</h3>
+                  {member.role && <p className="text-fitness-primary text-sm font-semibold uppercase tracking-wide mb-3">{member.role}</p>}
+                  {member.bio && <p className="text-gray-400">{member.bio}</p>}
+                  {!!member.expertise?.length && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {member.expertise.map((tag, i) => (
+                        <span key={i} className="text-xs px-2 py-1 bg-[#1F1F1F] border border-white/10 text-gray-300">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Values Section */}
-      <section className="py-20 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section className="py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Zap size={16} />
-              <span>What I Stand For</span>
+            <div className="badge justify-center mb-4">
+              What I Stand For
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Core <span className="text-gradient-mixed">Values</span>
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Core <span className="text-fitness-primary">Values</span>
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               My core values guide every training session and every client interaction.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
-              <div 
+              <div
                 key={index}
                 className="feature-card group"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${
-                  index === 0 ? 'from-orange-500 to-red-500' :
-                  index === 1 ? 'from-green-500 to-emerald-500' :
-                  index === 2 ? 'from-blue-500 to-indigo-500' :
-                  'from-yellow-500 to-orange-500'
-                } flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}>
-                  <value.icon size={28} className="text-white" />
+                <div className="icon-box mb-6 transition-transform duration-500 group-hover:scale-110">
+                  <value.icon size={28} />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{value.title}</h3>
-                <p className="text-gray-800">{value.description}</p>
+                <h3 className="text-xl font-semibold text-white mb-3">{value.title}</h3>
+                <p className="text-gray-400">{value.description}</p>
               </div>
             ))}
           </div>

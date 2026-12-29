@@ -18,8 +18,7 @@ import {
   sendToWhatsApp,
 } from '@/app/lib/whatsappHandoff';
 
-const inputClass =
-  'w-full px-4 py-3 border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-fitness-primary focus:border-transparent transition';
+const inputClass = 'form-input';
 
 /**
  * One-page checkout: review the cart and fill three fields on the same
@@ -104,37 +103,37 @@ export default function CartClient() {
 
   if (placed) {
     return (
-      <div className="pt-8 min-h-screen bg-gray-50">
+      <div className="pt-8 min-h-screen bg-[#0E0E0E]">
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-xl">
-            <div className="bg-white rounded-2xl shadow-card p-8 text-center">
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle size={40} className="text-green-600" />
+            <div className="bg-[#161616] border border-white/10 p-8 text-center">
+              <div className="w-20 h-20 bg-green-500/15 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle size={40} className="text-green-400" />
               </div>
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Order received!</h1>
-              <p className="text-gray-600 mb-1">
-                Your order number is <span className="font-semibold text-fitness-dark">{placed.order.orderNumber}</span>.
+              <h1 className="text-2xl font-display font-extrabold uppercase italic text-white mb-2">Order received!</h1>
+              <p className="text-gray-400 mb-1">
+                Your order number is <span className="font-semibold text-white">{placed.order.orderNumber}</span>.
               </p>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-400 mb-6">
                 {whatsappOpened
                   ? 'WhatsApp has opened with your order — just tap Send and we’ll confirm delivery and payment.'
                   : 'Send it to us on WhatsApp and we’ll confirm delivery and payment.'}
               </p>
 
-              <div className="text-left bg-gray-50 rounded-xl p-4 mb-6 divide-y divide-gray-200">
+              <div className="text-left bg-[#0E0E0E] border border-white/10 p-4 mb-6 divide-y divide-white/10">
                 {placed.order.items.map((i) => (
                   <div key={i.id} className="flex justify-between gap-4 py-2 text-sm">
-                    <span className="text-gray-700">
+                    <span className="text-gray-300">
                       {i.name}
                       {[i.color, i.size].filter(Boolean).length > 0 && (
-                        <span className="text-gray-400"> ({[i.color, i.size].filter(Boolean).join(' / ')})</span>
+                        <span className="text-gray-500"> ({[i.color, i.size].filter(Boolean).join(' / ')})</span>
                       )}{' '}
                       × {i.quantity}
                     </span>
-                    <span className="font-medium whitespace-nowrap">KES {(i.price * i.quantity).toLocaleString()}</span>
+                    <span className="font-medium whitespace-nowrap text-white">KES {(i.price * i.quantity).toLocaleString()}</span>
                   </div>
                 ))}
-                <div className="flex justify-between pt-3 font-bold">
+                <div className="flex justify-between pt-3 font-bold text-white">
                   <span>Total</span>
                   <span className="text-fitness-primary">KES {placed.order.total.toLocaleString()}</span>
                 </div>
@@ -145,13 +144,13 @@ export default function CartClient() {
                   href={placed.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-4 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-4 transition-colors"
                 >
                   <MessageCircle size={20} />
                   {whatsappOpened ? 'Open WhatsApp again' : 'Send order on WhatsApp'}
                 </a>
               )}
-              <Link href="/shop" className="inline-block mt-4 text-gray-600 hover:text-fitness-primary transition-colors">
+              <Link href="/shop" className="inline-block mt-4 text-gray-400 hover:text-fitness-primary transition-colors">
                 Continue shopping
               </Link>
             </div>
@@ -162,27 +161,27 @@ export default function CartClient() {
   }
 
   return (
-    <div className="pt-8 min-h-screen bg-gray-50">
-      <section className="py-10 bg-white border-b">
+    <div className="pt-8 min-h-screen bg-[#0E0E0E]">
+      <section className="py-10 bg-[#0E0E0E] border-b border-white/10">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-fitness-dark">
+          <h1 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic text-white">
             Your <span className="text-fitness-primary">Cart</span>
           </h1>
-          <p className="text-gray-500 mt-2">Review your items, add your details and order in one tap on WhatsApp.</p>
+          <p className="text-gray-400 mt-2">Review your items, add your details and order in one tap on WhatsApp.</p>
         </div>
       </section>
 
       <section className="py-10">
         <div className="container mx-auto px-4">
           {!hasHydrated ? (
-            <div className="bg-white rounded-2xl shadow-card p-12 text-center max-w-xl mx-auto">
-              <Loader2 size={32} className="mx-auto animate-spin text-gray-300" />
+            <div className="bg-[#161616] border border-white/10 p-12 text-center max-w-xl mx-auto">
+              <Loader2 size={32} className="mx-auto animate-spin text-gray-600" />
             </div>
           ) : lines.length === 0 ? (
-            <div className="bg-white rounded-2xl shadow-card p-12 text-center max-w-xl mx-auto">
-              <ShoppingCart size={48} className="mx-auto text-gray-300 mb-4" />
-              <h2 className="text-xl font-bold text-fitness-dark mb-2">Your cart is empty</h2>
-              <p className="text-gray-600 mb-6">Browse the shop to add some Mark 254 gear.</p>
+            <div className="bg-[#161616] border border-white/10 p-12 text-center max-w-xl mx-auto">
+              <ShoppingCart size={48} className="mx-auto text-gray-600 mb-4" />
+              <h2 className="text-xl font-bold text-white mb-2">Your cart is empty</h2>
+              <p className="text-gray-400 mb-6">Browse the shop to add some Mark 254 gear.</p>
               <Link href="/shop" className="btn-fitness">
                 Go to Shop
               </Link>
@@ -190,24 +189,24 @@ export default function CartClient() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
               {/* Items */}
-              <div className="lg:col-span-3 bg-white rounded-2xl shadow-card overflow-hidden">
-                <div className="p-5 border-b flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-fitness-dark">
+              <div className="lg:col-span-3 bg-[#161616] border border-white/10 overflow-hidden">
+                <div className="p-5 border-b border-white/10 flex items-center justify-between">
+                  <h2 className="text-lg font-bold text-white">
                     {itemCount} {itemCount === 1 ? 'item' : 'items'}
                   </h2>
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-1.5 text-sm text-fitness-primary font-medium hover:text-fitness-primary-dark"
+                    className="inline-flex items-center gap-1.5 text-sm text-fitness-primary font-medium hover:text-fitness-primary-light"
                   >
                     <ArrowLeft size={16} />
                     Keep shopping
                   </Link>
                 </div>
 
-                <ul className="divide-y">
+                <ul className="divide-y divide-white/10">
                   {lines.map((item) => (
                     <li key={`${item.productId}-${item.size}-${item.color}`} className="p-4 sm:p-5 flex gap-4">
-                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gray-100">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 overflow-hidden flex-shrink-0 bg-[#1F1F1F]">
                         {item.image && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt={item.name} className="w-full h-full object-contain p-1.5" />
@@ -217,7 +216,7 @@ export default function CartClient() {
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="font-semibold text-fitness-dark truncate">{item.name}</h3>
+                            <h3 className="font-semibold text-white truncate">{item.name}</h3>
                             <p className="text-sm text-gray-500">
                               {[item.color, item.size].filter(Boolean).join(' / ') || 'Standard'}
                             </p>
@@ -225,7 +224,7 @@ export default function CartClient() {
                           <button
                             type="button"
                             onClick={() => removeItem(item.productId, item.size, item.color)}
-                            className="p-2 -m-2 text-gray-400 hover:text-red-500 transition-colors"
+                            className="p-2 -m-2 text-gray-500 hover:text-red-400 transition-colors"
                             aria-label={`Remove ${item.name}`}
                           >
                             <Trash2 size={18} />
@@ -233,20 +232,20 @@ export default function CartClient() {
                         </div>
 
                         <div className="flex items-center justify-between mt-3">
-                          <div className="flex items-center rounded-lg border border-gray-200">
+                          <div className="flex items-center border border-white/15">
                             <button
                               type="button"
                               onClick={() => setQuantity(item.productId, item.quantity - 1, item.size, item.color)}
-                              className="p-2 hover:bg-gray-50 rounded-l-lg"
+                              className="p-2 text-gray-300 hover:bg-white/5"
                               aria-label="Decrease quantity"
                             >
                               <Minus size={14} />
                             </button>
-                            <span className="w-9 text-center font-medium text-sm">{item.quantity}</span>
+                            <span className="w-9 text-center font-medium text-sm text-white">{item.quantity}</span>
                             <button
                               type="button"
                               onClick={() => setQuantity(item.productId, Math.min(50, item.quantity + 1), item.size, item.color)}
-                              className="p-2 hover:bg-gray-50 rounded-r-lg"
+                              className="p-2 text-gray-300 hover:bg-white/5"
                               aria-label="Increase quantity"
                             >
                               <Plus size={14} />
@@ -263,23 +262,23 @@ export default function CartClient() {
               </div>
 
               {/* Details + place order */}
-              <form onSubmit={placeOrder} className="lg:col-span-2 bg-white rounded-2xl shadow-card p-6 lg:sticky lg:top-24 space-y-4">
-                <h2 className="text-lg font-bold text-fitness-dark">Your details</h2>
+              <form onSubmit={placeOrder} className="lg:col-span-2 bg-[#161616] border border-white/10 p-6 lg:sticky lg:top-24 space-y-4">
+                <h2 className="text-lg font-bold text-white">Your details</h2>
 
                 <div>
-                  <label htmlFor="co-name" className="block text-sm font-medium text-gray-700 mb-1">Full name</label>
+                  <label htmlFor="co-name" className="block text-sm font-medium text-gray-400 mb-1">Full name</label>
                   <input id="co-name" type="text" required maxLength={100} autoComplete="name"
                     value={details.name} onChange={update('name')} className={inputClass} placeholder="Jane Wanjiku" />
                 </div>
                 <div>
-                  <label htmlFor="co-phone" className="block text-sm font-medium text-gray-700 mb-1">Phone (WhatsApp)</label>
+                  <label htmlFor="co-phone" className="block text-sm font-medium text-gray-400 mb-1">Phone (WhatsApp)</label>
                   <input id="co-phone" type="tel" required maxLength={20} autoComplete="tel" inputMode="tel"
                     value={details.phone} onChange={update('phone')}
-                    className={`${inputClass} ${fieldError?.field === 'phone' ? 'border-red-400' : ''}`}
+                    className={`${inputClass} ${fieldError?.field === 'phone' ? '!border-red-400' : ''}`}
                     placeholder="0712 345 678" aria-invalid={fieldError?.field === 'phone'} />
                 </div>
                 <div>
-                  <label htmlFor="co-address" className="block text-sm font-medium text-gray-700 mb-1">Delivery location</label>
+                  <label htmlFor="co-address" className="block text-sm font-medium text-gray-400 mb-1">Delivery location</label>
                   <input id="co-address" type="text" required maxLength={400} autoComplete="street-address"
                     value={details.address} onChange={update('address')} className={inputClass}
                     placeholder="e.g. Westlands, Nairobi" />
@@ -296,32 +295,32 @@ export default function CartClient() {
                   </div>
                 </details>
 
-                <div className="border-t pt-4 space-y-2 text-sm">
-                  <div className="flex justify-between text-gray-600">
+                <div className="border-t border-white/10 pt-4 space-y-2 text-sm">
+                  <div className="flex justify-between text-gray-400">
                     <span>Subtotal</span>
                     <span>KES {subtotal.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between text-gray-600">
+                  <div className="flex justify-between text-gray-400">
                     <span>Delivery</span>
                     <span>Agreed on WhatsApp</span>
                   </div>
-                  <div className="flex justify-between text-lg font-bold pt-1">
+                  <div className="flex justify-between text-lg font-bold pt-1 text-white">
                     <span>Total</span>
                     <span className="text-fitness-primary">KES {subtotal.toLocaleString()}</span>
                   </div>
                 </div>
 
                 {fieldError && (
-                  <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2">
-                    <AlertCircle size={18} className="text-red-500 shrink-0 mt-0.5" />
-                    <p className="text-sm text-red-600">{fieldError.message}</p>
+                  <div role="alert" className="p-3 bg-red-500/10 border border-red-500/30 flex items-start gap-2">
+                    <AlertCircle size={18} className="text-red-400 shrink-0 mt-0.5" />
+                    <p className="text-sm text-red-300">{fieldError.message}</p>
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={isPlacingOrder}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-4 transition-colors disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-4 transition-colors disabled:opacity-60"
                 >
                   {isPlacingOrder ? <Loader2 className="animate-spin" size={20} /> : <MessageCircle size={20} />}
                   {isPlacingOrder ? 'Placing order…' : 'Order on WhatsApp'}

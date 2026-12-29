@@ -1,25 +1,22 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Hero from "@/components/ui/Hero";
+import StatsBand from "@/components/ui/StatsBand";
 import CtaSection from "@/components/ui/CtaSection";
 import Image from "next/image";
 import Link from "next/link";
 import {
   Dumbbell, Heart, Zap, Clock, Users, Award,
-  ChevronRight, ArrowRight, Star, Play, Quote,
+  ChevronRight, ArrowRight, Star, Quote,
   ArrowLeft, ArrowRight as ArrowRightIcon, Loader2,
-  AlertCircle, CheckCircle, Upload
+  AlertCircle, CheckCircle, Upload, PenLine,
 } from 'lucide-react';
 import { testimonialService, Testimonial } from '@/app/api_services/testimonialService';
+import { trainingService, Training } from '@/app/api_services/trainingService';
+import { appSettingsService } from '@/app/api_services/appSettingsService';
 
-// Gallery images
-const galleryImages = [
-  { src: "/images/004.JPG", alt: "Fitness Training" },
-  { src: "/images/028.JPG", alt: "Weight Training" },
-  { src: "/images/021.JPG", alt: "Personal Training" },
-  { src: "/images/007.JPG", alt: "HIIT Workout" },
-];
+const DEFAULT_ABOUT_IMAGE = '/images/026.JPG';
 
 // Features data
 const features = [
@@ -27,32 +24,35 @@ const features = [
     icon: Dumbbell,
     title: "Modern Equipment",
     description: "State-of-the-art fitness equipment for optimal training results",
-    color: "from-orange-500 to-red-500"
   },
   {
     icon: Heart,
     title: "Personalized Plans",
     description: "Customized workout and nutrition plans tailored to your goals",
-    color: "from-green-500 to-emerald-500"
   },
   {
     icon: Zap,
     title: "Online Support",
     description: "24/7 virtual support and guidance for your fitness journey",
-    color: "from-yellow-500 to-orange-500"
   },
   {
     icon: Clock,
     title: "Flexible Schedule",
     description: "Training sessions available early morning to late evening",
-    color: "from-fitness-primary-dark to-fitness-primary"
   }
 ];
 
+const TESTIMONIALS_PER_PAGE = 2;
+
 export default function HomeClient() {
+  const [aboutContent, setAboutContent] = useState<{ headline?: string; body?: string; imageUrl?: string }>({});
+
+  const [trainings, setTrainings] = useState<Training[]>([]);
+  const [isLoadingTrainings, setIsLoadingTrainings] = useState(true);
+
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [testimonialPage, setTestimonialPage] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const [tName, setTName] = useState('');
@@ -64,6 +64,7 @@ export default function HomeClient() {
   const [tPhotoPreview, setTPhotoPreview] = useState('');
   const [isSubmittingTestimonial, setIsSubmittingTestimonial] = useState(false);
   const [testimonialSubmitted, setTestimonialSubmitted] = useState(false);
+  const [showTestimonialForm, setShowTestimonialForm] = useState(false);
   const [testimonialError, setTestimonialError] = useState('');
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -108,6 +109,25 @@ export default function HomeClient() {
   };
 
   useEffect(() => {
+    trainingService
+      .getAllTrainings()
+      .then((res) => setTrainings(trainingService.sortForDisplay(res.trainings)))
+      .catch(() => setTrainings([]))
+      .finally(() => setIsLoadingTrainings(false));
+  }, []);
+
+  useEffect(() => {
+    appSettingsService
+      .getPublic()
+      .then((info) => setAboutContent(info.settings?.about || {}))
+      .catch(() => setAboutContent({}));
+  }, []);
+
+  const featuredTrainings = [...trainings]
+    .sort((a, b) => Number(b.popular) - Number(a.popular))
+    .slice(0, 3);
+
+  useEffect(() => {
     testimonialService
       .getAllTestimonials()
       .then((res) => setTestimonials(testimonialService.getFeaturedForDisplay(res.testimonials)))
@@ -115,122 +135,111 @@ export default function HomeClient() {
       .finally(() => setIsLoadingTestimonials(false));
   }, []);
 
+  const totalTestimonialPages = Math.ceil(testimonials.length / TESTIMONIALS_PER_PAGE);
+  const visibleTestimonials = testimonials.slice(
+    testimonialPage * TESTIMONIALS_PER_PAGE,
+    testimonialPage * TESTIMONIALS_PER_PAGE + TESTIMONIALS_PER_PAGE
+  );
+
   useEffect(() => {
-    if (!isAutoPlaying || testimonials.length === 0) return;
+    if (!isAutoPlaying || totalTestimonialPages <= 1) return;
 
     const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
+      setTestimonialPage((prev) => (prev + 1) % totalTestimonialPages);
+    }, 6000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying, testimonials.length]);
+  }, [isAutoPlaying, totalTestimonialPages]);
 
-  const nextTestimonial = () => {
-    if (testimonials.length === 0) return;
+  const nextTestimonialPage = () => {
+    if (totalTestimonialPages === 0) return;
     setIsAutoPlaying(false);
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    setTestimonialPage((prev) => (prev + 1) % totalTestimonialPages);
   };
 
-  const prevTestimonial = () => {
-    if (testimonials.length === 0) return;
+  const prevTestimonialPage = () => {
+    if (totalTestimonialPages === 0) return;
     setIsAutoPlaying(false);
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setTestimonialPage((prev) => (prev - 1 + totalTestimonialPages) % totalTestimonialPages);
   };
 
   return (
     <>
       <Hero />
 
-      {/* Features Section */}
-      <section className="">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Zap size={16} />
-              <span>Why Choose Me</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Transform With <span className="text-gradient-mixed">Expert Guidance</span>
-            </h2>
-            <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-              Professional fitness training with personalized attention to help you achieve your health and wellness goals.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <div 
-                key={index}
-                className="feature-card group"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}>
-                  <feature.icon size={28} className="text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-700">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="py-10 md:py-14 bg-[#0E0E0E]">
+        <StatsBand />
+      </div>
 
       {/* About Preview Section */}
-      <section className="py-20 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section className="py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-fitness-lg">
+              <div className="absolute -bottom-3 -right-3 w-full h-full bg-fitness-primary" aria-hidden />
+              <div className="relative overflow-hidden border-4 border-white/10">
                 <Image
-                  src="/images/026.JPG"
+                  src={aboutContent.imageUrl || DEFAULT_ABOUT_IMAGE}
                   alt="Fitness Trainer"
                   width={600}
                   height={750}
+                  unoptimized={!!aboutContent.imageUrl}
                   className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 to-transparent"></div>
               </div>
-              
-              {/* Experience Badge */}
-              <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark text-white rounded-2xl p-6 shadow-fitness-lg animate-bounce-slow">
-                <div className="text-3xl font-bold">10</div>
+
+              <div className="absolute -bottom-3 -left-3 stat-block">
+                <div className="text-3xl font-display font-bold">10</div>
                 <div className="text-sm">Years Experience</div>
               </div>
-              
-              {/* Stats Badge */}
-              <div className="absolute -top-6 -left-6 glass rounded-2xl p-5 shadow-fitness">
+
+              <div className="absolute -top-3 -right-3 bg-[#0E0E0E] border border-white/10 p-5">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 bg-gradient-to-br from-fitness-primary/20 to-fitness-primary-dark/20 rounded-xl flex items-center justify-center">
-                    <Users size={28} className="text-fitness-primary" />
+                  <div className="w-14 h-14 bg-fitness-primary flex items-center justify-center flex-shrink-0">
+                    <Users size={28} className="text-white" />
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-gray-900">100+</div>
-                    <div className="text-sm text-gray-600">Clients</div>
+                    <div className="text-2xl font-bold text-white">100+</div>
+                    <div className="text-sm text-white/60">Clients</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 badge">
-                <Award size={16} />
-                <span>Certified Personal Trainer</span>
+              <div className="badge">
+                Certified Personal Trainer
               </div>
-              
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                About <span className="text-gradient-primary">Marksila254</span>
-              </h2>
-              
-              <p className="text-lg text-gray-700 leading-relaxed">
-                Passionate about helping people transform their lives through fitness, proper nutrition, and sustainable lifestyle changes. With over 10 years of experience, I've helped hundreds of clients achieve their health and wellness goals.
-              </p>
-              
-              <p className="text-gray-700 leading-relaxed">
-                My approach combines scientific training principles with practical nutrition guidance to create sustainable lifestyle changes that last a lifetime.
-              </p>
+
+              {aboutContent.headline ? (
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+                  {aboutContent.headline}
+                </h2>
+              ) : (
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+                  About <span className="text-fitness-primary">Marksila254</span>
+                </h2>
+              )}
+
+              {aboutContent.body ? (
+                aboutContent.body.split(/\n{2,}/).map((para, i) => (
+                  <p key={i} className={i === 0 ? 'text-lg text-gray-300 leading-relaxed' : 'text-gray-400 leading-relaxed'}>
+                    {para}
+                  </p>
+                ))
+              ) : (
+                <>
+                  <p className="text-lg text-gray-300 leading-relaxed">
+                    Passionate about helping people transform their lives through fitness, proper nutrition, and sustainable lifestyle changes. With over 10 years of experience, I've helped hundreds of clients achieve their health and wellness goals.
+                  </p>
+                  <p className="text-gray-400 leading-relaxed">
+                    My approach combines scientific training principles with practical nutrition guidance to create sustainable lifestyle changes that last a lifetime.
+                  </p>
+                </>
+              )}
 
               <div className="pt-2">
-                <Link 
+                <Link
                   href="/about"
                   className="btn-primary inline-flex items-center gap-2"
                 >
@@ -243,20 +252,94 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* Services Preview Section — compact teaser, full detail lives on /services */}
-      <section className="py-16 bg-gray-50">
+      {/* Features Section */}
+      <section className="py-20 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 badge mb-4">
-                <Zap size={16} />
-                <span>What I Offer</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                Training <span className="text-gradient-accent">Services</span>
-              </h2>
+          <div className="text-center mb-16">
+            <div className="badge justify-center mb-4">
+              Why Choose Me
             </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Transform With <span className="text-fitness-primary">Expert Guidance</span>
+            </h2>
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+              Professional fitness training with personalized attention to help you achieve your health and wellness goals.
+            </p>
+          </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="feature-card group"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="icon-box mb-6 transition-transform duration-500 group-hover:scale-110">
+                  <feature.icon size={28} />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                <p className="text-gray-400">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trending Classes Section — full detail lives on /services */}
+      <section className="py-20 section-tint">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="badge justify-center mb-4">
+              Trending Classes
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Choose Your <span className="text-fitness-primary">Favorite Class</span>
+            </h2>
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+              Remember, the only bad workout is the one you didn't do.
+            </p>
+          </div>
+
+          {isLoadingTrainings ? (
+            <div className="flex items-center justify-center py-16 text-gray-500">
+              <Loader2 className="animate-spin" size={32} />
+            </div>
+          ) : featuredTrainings.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredTrainings.map((training) => (
+                <div
+                  key={training.id}
+                  className="card-fitness overflow-hidden group flex flex-col"
+                >
+                  <div className="relative h-48 overflow-hidden bg-[#1F1F1F]">
+                    <img
+                      src={training.image}
+                      alt={training.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    {training.popular && (
+                      <span className="badge absolute top-3 right-3 bg-[#0E0E0E]/90 px-2 py-1">
+                        Popular
+                      </span>
+                    )}
+                    <div className="absolute bottom-3 left-3 bg-fitness-primary px-3 py-1.5 text-sm font-bold text-white">
+                      {training.price}
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-xl font-bold text-white mb-2">{training.title}</h3>
+                    <p className="text-sm text-gray-400 mb-6 flex-1 line-clamp-2">{training.description}</p>
+                    <Link
+                      href="/services"
+                      className="inline-flex items-center gap-1.5 font-bold uppercase text-sm tracking-wide text-fitness-primary hover:text-fitness-primary-light transition-colors"
+                    >
+                      View Class <ChevronRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
             <div className="flex flex-wrap justify-center gap-3">
               {[
                 { icon: Dumbbell, title: 'Personal Training' },
@@ -266,14 +349,16 @@ export default function HomeClient() {
                 <Link
                   key={index}
                   href="/services"
-                  className="flex items-center gap-2 bg-white px-4 py-3 rounded-full shadow-sm hover:shadow-fitness hover:-translate-y-0.5 transition-all duration-300"
+                  className="flex items-center gap-2 border border-white/10 bg-[#0E0E0E] px-4 py-3 hover:border-fitness-primary transition-colors duration-300"
                 >
                   <service.icon size={18} className="text-fitness-primary" />
-                  <span className="font-medium text-gray-800 text-sm">{service.title}</span>
+                  <span className="font-medium text-gray-300 text-sm">{service.title}</span>
                 </Link>
               ))}
             </div>
+          )}
 
+          <div className="text-center mt-10">
             <Link
               href="/services"
               className="btn-secondary inline-flex items-center gap-2 whitespace-nowrap"
@@ -285,171 +370,261 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      {(isLoadingTestimonials || testimonials.length > 0) && (
-      <section className="py-20 bg-gray-50 relative overflow-hidden">
+      {/* Testimonials + Share Your Story — combined into one panel instead of two stacked full sections */}
+      <section className="py-20 bg-[#0E0E0E] relative overflow-hidden">
+        <div className="absolute inset-0 bg-pattern-grid opacity-60" aria-hidden />
+        <div className="absolute -right-20 -top-20 h-72 w-72 rotate-45 bg-fitness-primary/5" aria-hidden />
+        <div className="absolute -left-24 bottom-0 h-80 w-80 rotate-45 bg-fitness-primary/5" aria-hidden />
         <div className="container mx-auto px-4 relative z-10">
+          {(isLoadingTestimonials || testimonials.length > 0) && (
+          <>
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Star size={16} className="fill-yellow-400 text-yellow-400" />
-              <span>Client Testimonials</span>
+            <div className="badge justify-center mb-4">
+              Client Testimonials
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              What <span className="text-gradient-primary">Clients Say</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              What <span className="text-fitness-primary">Clients Say</span>
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               Real stories from real people who transformed their lives.
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             {isLoadingTestimonials ? (
-              <div className="flex items-center justify-center py-16 text-gray-400">
+              <div className="flex items-center justify-center py-16 text-gray-500">
                 <Loader2 className="animate-spin" size={32} />
               </div>
-            ) : (
-            <div className="relative bg-white rounded-3xl p-8 md:p-12 shadow-card border border-gray-100">
-              {/* Navigation Buttons */}
-              {testimonials.length > 1 && (
-                <>
-                  <button
-                    onClick={prevTestimonial}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-all duration-300 hover:scale-110"
-                    aria-label="Previous testimonial"
-                  >
-                    <ArrowLeft size={20} />
-                  </button>
-                  <button
-                    onClick={nextTestimonial}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-all duration-300 hover:scale-110"
-                    aria-label="Next testimonial"
-                  >
-                    <ArrowRightIcon size={20} />
-                  </button>
-                </>
-              )}
-
-              {/* Testimonial Content */}
-              <div className="text-center">
-                <div className="flex justify-center mb-6">
-                  <Quote size={48} className="text-fitness-primary/40" />
-                </div>
-
-                <p className="text-xl md:text-2xl leading-relaxed mb-8 text-gray-800">
-                  "{testimonials[currentTestimonial].content}"
-                </p>
-
-                <div className="flex items-center justify-center gap-6">
-                  {testimonials[currentTestimonial].photoInfo?.hasPhoto ? (
-                    <img
-                      src={testimonialService.getPhotoUrl(testimonials[currentTestimonial])}
-                      alt={testimonials[currentTestimonial].name}
-                      className="w-16 h-16 rounded-full object-cover border-2 border-fitness-primary flex-shrink-0"
-                    />
-                  ) : (
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center border-2 border-fitness-primary text-white font-bold text-lg flex-shrink-0"
-                      style={{ backgroundColor: testimonials[currentTestimonial].avatarColor }}
-                    >
-                      {testimonials[currentTestimonial].image || testimonialService.getInitials(testimonials[currentTestimonial].name)}
+            ) : visibleTestimonials.length === 1 ? (
+              (() => {
+                const testimonial = visibleTestimonials[0];
+                return (
+                  <div className="testimonial-card !p-10 md:!p-14 grid md:grid-cols-[1fr_auto] gap-10 items-center">
+                    <div>
+                      <Quote size={48} className="text-fitness-primary/40 mb-6" />
+                      <p className="text-xl md:text-2xl text-gray-200 leading-relaxed mb-8">"{testimonial.content}"</p>
+                      <div className="flex items-center gap-4">
+                        {testimonial.photoInfo?.hasPhoto ? (
+                          <img
+                            src={testimonialService.getPhotoUrl(testimonial)}
+                            alt={testimonial.name}
+                            className="w-14 h-14 rounded-full object-cover border-2 border-fitness-primary flex-shrink-0"
+                          />
+                        ) : (
+                          <div
+                            className="w-14 h-14 rounded-full flex items-center justify-center border-2 border-fitness-primary text-white font-bold flex-shrink-0"
+                            style={{ backgroundColor: testimonial.avatarColor }}
+                          >
+                            {testimonial.image || testimonialService.getInitials(testimonial.name)}
+                          </div>
+                        )}
+                        <div className="text-left">
+                          <div className="flex items-center gap-1 mb-1">
+                            {[...Array(testimonial.rating)].map((_, r) => (
+                              <Star key={r} size={14} className="fill-yellow-400 text-yellow-400" />
+                            ))}
+                          </div>
+                          <div className="font-bold text-white text-lg">{testimonial.name}</div>
+                          <div className="text-gray-500 text-sm">{testimonial.role}</div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                  <div className="text-left">
-                    <div className="flex items-center gap-2 mb-1">
-                      {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                        <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <div className="font-bold text-lg text-gray-900">{testimonials[currentTestimonial].name}</div>
-                    <div className="text-gray-500 text-sm">{testimonials[currentTestimonial].role}</div>
+                    {testimonial.achievement && (
+                      <div className="hidden md:flex flex-col items-center justify-center text-center border-l border-white/10 pl-10 min-w-[160px]">
+                        <div className="icon-box mb-4">
+                          <Award size={26} />
+                        </div>
+                        <div className="badge !text-fitness-primary-light justify-center whitespace-nowrap">
+                          {testimonial.achievement}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  {testimonials[currentTestimonial].achievement && (
-                    <div className="ml-4 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark text-white px-4 py-2 rounded-xl font-bold text-sm">
-                      {testimonials[currentTestimonial].achievement}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Dots Navigation */}
-              {testimonials.length > 1 && (
-                <div className="flex justify-center gap-2 mt-8">
-                  {testimonials.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                        setIsAutoPlaying(false);
-                        setCurrentTestimonial(index);
-                      }}
-                      className="p-2 flex items-center justify-center"
-                      aria-label={`Go to testimonial ${index + 1}`}
+                );
+              })()
+            ) : (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {visibleTestimonials.map((testimonial, i) => (
+                    <div
+                      key={testimonial.id ?? i}
+                      className="testimonial-card !p-8 flex flex-col"
                     >
-                      <span
-                        className={`h-3 rounded-full transition-all duration-300 ${
-                          index === currentTestimonial
-                            ? 'bg-gradient-to-r from-fitness-primary to-fitness-primary-dark w-8'
-                            : 'w-3 bg-gray-200 hover:bg-gray-300'
-                        }`}
-                      />
-                    </button>
+                      <Quote size={32} className="text-fitness-primary/50 mb-4" />
+                      <p className="text-gray-300 leading-relaxed mb-6 flex-1">"{testimonial.content}"</p>
+                      <div className="flex items-center gap-4">
+                        {testimonial.photoInfo?.hasPhoto ? (
+                          <img
+                            src={testimonialService.getPhotoUrl(testimonial)}
+                            alt={testimonial.name}
+                            className="w-12 h-12 rounded-full object-cover border-2 border-fitness-primary flex-shrink-0"
+                          />
+                        ) : (
+                          <div
+                            className="w-12 h-12 rounded-full flex items-center justify-center border-2 border-fitness-primary text-white font-bold flex-shrink-0"
+                            style={{ backgroundColor: testimonial.avatarColor }}
+                          >
+                            {testimonial.image || testimonialService.getInitials(testimonial.name)}
+                          </div>
+                        )}
+                        <div className="text-left">
+                          <div className="flex items-center gap-1 mb-1">
+                            {[...Array(testimonial.rating)].map((_, r) => (
+                              <Star key={r} size={14} className="fill-yellow-400 text-yellow-400" />
+                            ))}
+                          </div>
+                          <div className="font-bold text-white">{testimonial.name}</div>
+                          <div className="text-gray-500 text-sm">{testimonial.role}</div>
+                        </div>
+                        {testimonial.achievement && (
+                          <div className="ml-auto badge !text-fitness-primary-light whitespace-nowrap">
+                            {testimonial.achievement}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   ))}
                 </div>
-              )}
-            </div>
+
+                {totalTestimonialPages > 1 && (
+                  <div className="flex items-center justify-center gap-4 mt-10">
+                    <button
+                      onClick={prevTestimonialPage}
+                      className="w-11 h-11 border border-white/15 flex items-center justify-center text-gray-400 hover:border-fitness-primary hover:text-white transition-colors duration-300"
+                      aria-label="Previous testimonials"
+                    >
+                      <ArrowLeft size={18} />
+                    </button>
+                    <div className="flex gap-2">
+                      {Array.from({ length: totalTestimonialPages }).map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => {
+                            setIsAutoPlaying(false);
+                            setTestimonialPage(index);
+                          }}
+                          className="p-2 flex items-center justify-center"
+                          aria-label={`Go to testimonials page ${index + 1}`}
+                        >
+                          <span
+                            className={`h-1.5 transition-all duration-300 ${
+                              index === testimonialPage
+                                ? 'bg-fitness-primary w-8'
+                                : 'w-3 bg-white/15 hover:bg-white/30'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      onClick={nextTestimonialPage}
+                      className="w-11 h-11 border border-white/15 flex items-center justify-center text-gray-400 hover:border-fitness-primary hover:text-white transition-colors duration-300"
+                      aria-label="Next testimonials"
+                    >
+                      <ArrowRightIcon size={18} />
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
-        </div>
-      </section>
-      )}
+          </>
+          )}
 
-      {/* Share Your Experience — public testimonial submission, pending admin approval */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 badge mb-4">
-                <Quote size={16} className="text-fitness-primary" />
-                <span>Share Your Story</span>
+          {/* Share Your Experience — public testimonial submission, pending admin approval */}
+          <div className={(isLoadingTestimonials || testimonials.length > 0) ? 'mt-20 pt-20 border-t border-white/10' : ''}>
+          <div className="grid lg:grid-cols-5 gap-12 lg:items-start max-w-6xl mx-auto">
+            <div className="lg:col-span-2 relative lg:pt-6">
+              <Quote size={120} className="absolute -top-6 -left-4 text-fitness-primary/5 hidden lg:block" aria-hidden />
+              <div className="relative">
+                <div className="badge mb-4">
+                  Share Your Story
+                </div>
+                <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+                  Trained With <span className="text-fitness-primary">Marksila254?</span>
+                </h2>
+                <p className="text-lg text-gray-400 mb-8">
+                  Tell us about your experience — approved stories get featured above.
+                </p>
+                {testimonials.length > 0 && (
+                  <div className="flex items-center gap-4">
+                    <div className="flex -space-x-3">
+                      {testimonials.slice(0, 5).map((t, i) =>
+                        t.photoInfo?.hasPhoto ? (
+                          <img
+                            key={t.id ?? i}
+                            src={testimonialService.getPhotoUrl(t)}
+                            alt={t.name}
+                            className="w-11 h-11 rounded-full object-cover border-2 border-[#161616]"
+                          />
+                        ) : (
+                          <div
+                            key={t.id ?? i}
+                            className="w-11 h-11 rounded-full flex items-center justify-center border-2 border-[#161616] text-white text-sm font-bold"
+                            style={{ backgroundColor: t.avatarColor }}
+                          >
+                            {t.image || testimonialService.getInitials(t.name)}
+                          </div>
+                        )
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-400">
+                      Join {testimonials.length}+ client{testimonials.length === 1 ? '' : 's'} who shared their transformation
+                    </p>
+                  </div>
+                )}
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Trained With <span className="text-gradient-primary">Marksila254?</span>
-              </h2>
-              <p className="text-lg text-gray-600">
-                Tell us about your experience — approved stories get featured above.
-              </p>
             </div>
 
-            <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100">
+            <div className="lg:col-span-3 bg-[#1F1F1F] p-8 md:p-10 border border-white/10">
               {testimonialSubmitted ? (
                 <div className="text-center py-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="w-16 h-16 bg-fitness-primary flex items-center justify-center mx-auto mb-6">
                     <CheckCircle size={32} className="text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Thank You!</h3>
-                  <p className="text-gray-600">Your testimonial has been submitted and is pending review.</p>
+                  <h3 className="text-xl font-bold text-white mb-2">Thank You!</h3>
+                  <p className="text-gray-400">Your testimonial has been submitted and is pending review.</p>
+                </div>
+              ) : !showTestimonialForm ? (
+                <div className="text-center py-10">
+                  <div className="w-16 h-16 bg-fitness-primary/10 border border-fitness-primary/30 flex items-center justify-center mx-auto mb-6">
+                    <PenLine size={28} className="text-fitness-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2">Got a story to tell?</h3>
+                  <p className="text-gray-400 mb-6 max-w-sm mx-auto">
+                    It only takes a minute — share how training with Marksila254 has helped you.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowTestimonialForm(true)}
+                    className="btn-primary inline-flex items-center gap-2"
+                  >
+                    Write a Testimonial
+                    <PenLine size={16} />
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmitTestimonial} className="space-y-5">
                   {testimonialError && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3">
-                      <AlertCircle size={20} className="text-red-500 shrink-0" />
-                      <p className="text-sm text-red-600">{testimonialError}</p>
+                    <div className="p-4 bg-red-500/10 border border-red-500/30 flex items-center gap-3">
+                      <AlertCircle size={20} className="text-red-400 shrink-0" />
+                      <p className="text-sm text-red-300">{testimonialError}</p>
                     </div>
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                      <label className="block text-sm font-medium text-gray-400 mb-1">Full Name</label>
                       <input
                         type="text"
                         required
                         maxLength={100}
                         value={tName}
                         onChange={(e) => setTName(e.target.value)}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-fitness-primary"
+                        className="form-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Role / Occupation</label>
+                      <label className="block text-sm font-medium text-gray-400 mb-1">Role / Occupation</label>
                       <input
                         type="text"
                         required
@@ -457,22 +632,22 @@ export default function HomeClient() {
                         value={tRole}
                         onChange={(e) => setTRole(e.target.value)}
                         placeholder="e.g. Client, Software Engineer"
-                        className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-fitness-primary"
+                        className="form-input"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Company (optional)</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-1">Company (optional)</label>
                     <input
                       type="text"
                       maxLength={100}
                       value={tCompany}
                       onChange={(e) => setTCompany(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-fitness-primary"
+                      className="form-input"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Your Rating</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-2">Your Rating</label>
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <button
@@ -481,13 +656,13 @@ export default function HomeClient() {
                           onClick={() => setTRating(i + 1)}
                           className="p-1 hover:scale-110 transition-transform"
                         >
-                          <Star className={`h-7 w-7 ${i < tRating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
+                          <Star className={`h-7 w-7 ${i < tRating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-600'}`} />
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Your Experience</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-1">Your Experience</label>
                     <textarea
                       required
                       minLength={20}
@@ -496,17 +671,17 @@ export default function HomeClient() {
                       value={tContent}
                       onChange={(e) => setTContent(e.target.value)}
                       placeholder="Tell us how training with Marksila254 has helped you..."
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-fitness-primary"
+                      className="form-input"
                     />
-                    <p className="text-xs text-gray-400 mt-1">{tContent.length}/500 (min 20 characters)</p>
+                    <p className="text-xs text-gray-500 mt-1">{tContent.length}/500 (min 20 characters)</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Photo (optional)</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-2">Photo (optional)</label>
                     <div className="flex items-center gap-4">
                       {tPhotoPreview && (
                         <img src={tPhotoPreview} alt="" className="w-14 h-14 rounded-full object-cover border-2 border-fitness-primary" />
                       )}
-                      <label className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm font-medium text-gray-600 hover:border-fitness-primary hover:text-fitness-primary transition-colors cursor-pointer">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 border border-white/15 text-sm font-medium text-gray-300 hover:border-fitness-primary hover:text-fitness-primary transition-colors cursor-pointer">
                         <Upload size={16} />
                         {tPhoto ? 'Change Photo' : 'Upload Photo'}
                         <input type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
@@ -531,39 +706,6 @@ export default function HomeClient() {
               )}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Gallery Preview Section — compact teaser, full grid lives on /gallery */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-8">
-            <div className="flex gap-3 shrink-0">
-              {galleryImages.slice(0, 3).map((image, index) => (
-                <div key={index} className="w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden">
-                  <img src={image.src} alt={image.alt} className="w-full h-full object-cover object-center" />
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center lg:text-left flex-1">
-              <div className="inline-flex items-center gap-2 badge mb-3">
-                <Zap size={16} />
-                <span>Gallery</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
-                Training <span className="text-gradient-primary">Moments</span>
-              </h2>
-              <p className="text-gray-600">Glimpses of fitness sessions and client transformations.</p>
-            </div>
-
-            <Link
-              href="/gallery"
-              className="btn-primary inline-flex items-center gap-2 whitespace-nowrap"
-            >
-              View Full Gallery
-              <ArrowRight size={20} />
-            </Link>
           </div>
         </div>
       </section>
@@ -577,4 +719,3 @@ export default function HomeClient() {
     </>
   );
 }
-

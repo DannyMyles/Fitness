@@ -54,16 +54,16 @@ export default function RegisterClient() {
     <div className="min-h-screen bg-gradient-to-br from-fitness-dark via-fitness-secondary to-fitness-dark flex items-center justify-center p-4">
       {/* Background Pattern */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-fitness-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-fitness-accent/20 rounded-full blur-3xl"></div>
+        <div className="absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/10"></div>
+        <div className="absolute -bottom-16 -left-16 h-80 w-80 rotate-45 bg-fitness-primary/5"></div>
       </div>
 
       <div className="relative w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-3">
-              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto" />
+            <div className="w-24 h-24 bg-[#161616] border border-white/10 flex items-center justify-center p-3">
+              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto brightness-0 invert" />
             </div>
             <div className="text-left">
               <span className="text-2xl font-bold text-white">Marksila<span className="text-fitness-primary">254</span></span>
@@ -73,15 +73,15 @@ export default function RegisterClient() {
         </div>
 
         {/* Register Form */}
-        <div className="bg-white rounded-2xl shadow-fitness-lg p-8">
+        <div className="bg-[#161616] border border-white/10 p-8">
           {registered ? (
             <div className="text-center py-4">
-              <div className="w-16 h-16 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-fitness-primary flex items-center justify-center mx-auto mb-6">
                 <CheckCircle size={32} className="text-white" />
               </div>
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Check Your Email</h1>
-              <p className="text-gray-600 mb-6">
-                We've sent a verification link to <strong>{email}</strong>. Verify your email, then sign in.
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Check Your Email</h1>
+              <p className="text-gray-400 mb-6">
+                We've sent a verification link to <strong className="text-gray-200">{email}</strong>. Verify your email, then sign in.
               </p>
               <Link
                 href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
@@ -93,27 +93,27 @@ export default function RegisterClient() {
           ) : (
             <>
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-fitness-dark mb-2">Create Your Account</h1>
-            <p className="text-gray-600">Sign up to start your fitness journey</p>
+            <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Create Your Account</h1>
+            <p className="text-gray-400">Sign up to start your fitness journey</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3">
-              <AlertCircle size={20} className="text-red-500" />
-              <p className="text-sm text-red-600">{error}</p>
+            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 flex items-center gap-3">
+              <AlertCircle size={20} className="text-red-400" />
+              <p className="text-sm text-red-400">{error}</p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
               <div className="relative">
-                <User size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <User size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-4"
                   placeholder="Jane Doe"
                   required
                 />
@@ -121,14 +121,14 @@ export default function RegisterClient() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
               <div className="relative">
-                <Mail size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Mail size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-4"
                   placeholder="you@example.com"
                   required
                 />
@@ -136,21 +136,21 @@ export default function RegisterClient() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
               <div className="relative">
-                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-12 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-12"
                   placeholder="••••••••"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-300"
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
@@ -166,7 +166,7 @@ export default function RegisterClient() {
                   ].map((req) => (
                     <li
                       key={req.label}
-                      className={`flex items-center gap-2 text-xs ${req.met ? 'text-green-600' : 'text-gray-400'}`}
+                      className={`flex items-center gap-2 text-xs ${req.met ? 'text-green-400' : 'text-gray-500'}`}
                     >
                       {req.met ? (
                         <CheckCircle size={14} />
@@ -181,14 +181,14 @@ export default function RegisterClient() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
               <div className="relative">
-                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-4"
                   placeholder="••••••••"
                   required
                 />
@@ -224,7 +224,7 @@ export default function RegisterClient() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-400">
               Already have an account?{' '}
               <Link
                 href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}

@@ -51,15 +51,15 @@ export default function VerifyEmailClient() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-fitness-dark via-fitness-secondary to-fitness-dark flex items-center justify-center p-4">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-fitness-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-fitness-accent/20 rounded-full blur-3xl"></div>
+        <div className="absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/10"></div>
+        <div className="absolute -bottom-16 -left-16 h-80 w-80 rotate-45 bg-fitness-primary/5"></div>
       </div>
 
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-3">
-              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto" />
+            <div className="w-24 h-24 bg-[#161616] border border-white/10 flex items-center justify-center p-3">
+              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto brightness-0 invert" />
             </div>
             <div className="text-left">
               <span className="text-2xl font-bold text-white">Marksila<span className="text-fitness-primary">254</span></span>
@@ -68,21 +68,21 @@ export default function VerifyEmailClient() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-fitness-lg p-8">
+        <div className="bg-[#161616] border border-white/10 p-8">
           {status === 'loading' && (
             <div className="text-center py-4">
               <Loader2 size={32} className="mx-auto animate-spin text-fitness-primary mb-6" />
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Verifying your email…</h1>
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Verifying your email…</h1>
             </div>
           )}
 
           {status === 'success' && (
             <div className="text-center py-4">
-              <div className="w-16 h-16 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-fitness-primary flex items-center justify-center mx-auto mb-6">
                 <CheckCircle size={32} className="text-white" />
               </div>
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Email Verified</h1>
-              <p className="text-gray-600 mb-6">You can now sign in to your account.</p>
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Email Verified</h1>
+              <p className="text-gray-400 mb-6">You can now sign in to your account.</p>
               <Link href="/login" className="btn-primary inline-flex items-center justify-center py-3 px-6">
                 Sign In
               </Link>
@@ -92,21 +92,21 @@ export default function VerifyEmailClient() {
           {status === 'error' && (
             <div className="py-2">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <AlertCircle size={32} className="text-red-500" />
+                <div className="w-16 h-16 bg-red-500/10 flex items-center justify-center mx-auto mb-6">
+                  <AlertCircle size={32} className="text-red-400" />
                 </div>
-                <h1 className="text-2xl font-bold text-fitness-dark mb-2">Verification Failed</h1>
-                <p className="text-gray-600">{error}</p>
+                <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Verification Failed</h1>
+                <p className="text-gray-400">{error}</p>
               </div>
 
               {resendMessage ? (
-                <div className="p-4 bg-fitness-primary/10 border border-fitness-primary/20 rounded-xl flex items-center gap-3">
+                <div className="p-4 bg-fitness-primary/10 border border-fitness-primary/20 flex items-center gap-3">
                   <Mail size={20} className="text-fitness-primary shrink-0" />
-                  <p className="text-sm text-fitness-dark">{resendMessage}</p>
+                  <p className="text-sm text-gray-200">{resendMessage}</p>
                 </div>
               ) : (
                 <form onSubmit={handleResend} className="space-y-3">
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-gray-300">
                     Enter your email to get a new verification link
                   </label>
                   <input
@@ -114,7 +114,7 @@ export default function VerifyEmailClient() {
                     required
                     value={resendEmail}
                     onChange={(e) => setResendEmail(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                    className="form-input"
                     placeholder="you@example.com"
                   />
                   <button

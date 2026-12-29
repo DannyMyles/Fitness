@@ -9,8 +9,10 @@ import {
 import PageHero from '@/components/ui/PageHero';
 import EmptyState from '@/components/ui/EmptyState';
 import { blogService, Blog, Category } from '@/app/api_services/blogService';
+import { usePageBanner } from '@/app/lib/usePageBanner';
 
 export default function BlogClient() {
+  const banner = usePageBanner('blog');
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -55,38 +57,39 @@ export default function BlogClient() {
   return (
     <div className="pt-0">
       <PageHero
-        badge="Insights & Tips"
+        badge={banner.eyebrow || 'Insights & Tips'}
         badgeIcon={Newspaper}
-        title="The Blog"
-        subtitle="Training advice, nutrition tips, and updates from the Marksila254 team."
+        title={banner.title || 'The Blog'}
+        subtitle={banner.subtitle || 'Training advice, nutrition tips, and updates from the Marksila254 team.'}
+        imageUrl={banner.imageUrl}
       />
 
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar */}
             <div className="lg:w-1/4">
-              <div className="bg-white rounded-3xl p-6 shadow-card sticky top-24">
+              <div className="bg-[#0E0E0E] border border-white/10 p-6 sticky top-24">
                 <div className="mb-6 relative">
-                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
                   <input
                     type="text"
                     placeholder="Search posts..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-fitness-primary focus:bg-white transition-colors"
+                    className="form-input pl-11"
                   />
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-4">Categories</h3>
+                  <h3 className="font-semibold text-white mb-4 uppercase tracking-wide text-sm">Categories</h3>
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => setActiveCategory('All')}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      className={`px-4 py-2 text-sm font-bold uppercase tracking-wide border transition-colors ${
                         activeCategory === 'All'
-                          ? 'bg-fitness-primary text-white shadow-sm'
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          ? 'bg-fitness-primary border-fitness-primary text-white'
+                          : 'border-white/15 text-gray-400 hover:border-fitness-primary hover:text-white'
                       }`}
                     >
                       All
@@ -95,10 +98,10 @@ export default function BlogClient() {
                       <button
                         key={category.name}
                         onClick={() => setActiveCategory(category.name)}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                        className={`px-4 py-2 text-sm font-bold uppercase tracking-wide border transition-colors ${
                           activeCategory === category.name
-                            ? 'bg-fitness-primary text-white shadow-sm'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            ? 'bg-fitness-primary border-fitness-primary text-white'
+                            : 'border-white/15 text-gray-400 hover:border-fitness-primary hover:text-white'
                         }`}
                       >
                         {category.name} ({category.count})
@@ -152,21 +155,21 @@ export default function BlogClient() {
                         href={`/blog/${blog.slug}`}
                         className="card-fitness overflow-hidden group block"
                       >
-                        <div className="relative h-48 overflow-hidden bg-gray-100">
+                        <div className="relative h-48 overflow-hidden bg-[#1F1F1F]">
                           <img
                             src={blogService.getBlogImageUrl(blog)}
                             alt={blog.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           />
-                          <div className="absolute top-3 left-3 bg-fitness-primary text-white text-xs font-semibold px-3 py-1 rounded-full">
+                          <div className="badge absolute top-3 left-3 !text-white bg-[#0E0E0E]/90 px-2 py-1">
                             {blog.category}
                           </div>
                         </div>
                         <div className="p-5">
-                          <h3 className="font-bold text-gray-900 mb-2 group-hover:text-fitness-primary transition-colors line-clamp-2">
+                          <h3 className="font-bold text-white mb-2 group-hover:text-fitness-primary transition-colors line-clamp-2">
                             {blog.title}
                           </h3>
-                          <p className="text-sm text-gray-600 mb-4 line-clamp-2">{blog.excerpt}</p>
+                          <p className="text-sm text-gray-400 mb-4 line-clamp-2">{blog.excerpt}</p>
                           <div className="flex items-center gap-4 text-xs text-gray-500">
                             <span className="flex items-center gap-1">
                               <Calendar size={14} />
@@ -189,17 +192,17 @@ export default function BlogClient() {
                       <button
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
                         disabled={!pagination.hasPrevPage}
-                        className="p-2 rounded-full bg-white shadow-card disabled:opacity-40 disabled:cursor-not-allowed hover:text-fitness-primary transition-colors"
+                        className="p-2 bg-[#0E0E0E] border border-white/15 text-gray-400 disabled:opacity-40 disabled:cursor-not-allowed hover:border-fitness-primary hover:text-fitness-primary transition-colors"
                       >
                         <ChevronLeft size={18} />
                       </button>
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-gray-400">
                         Page {page} of {pagination.totalPages}
                       </span>
                       <button
                         onClick={() => setPage((p) => p + 1)}
                         disabled={!pagination.hasNextPage}
-                        className="p-2 rounded-full bg-white shadow-card disabled:opacity-40 disabled:cursor-not-allowed hover:text-fitness-primary transition-colors"
+                        className="p-2 bg-[#0E0E0E] border border-white/15 text-gray-400 disabled:opacity-40 disabled:cursor-not-allowed hover:border-fitness-primary hover:text-fitness-primary transition-colors"
                       >
                         <ChevronRight size={18} />
                       </button>

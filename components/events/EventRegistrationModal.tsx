@@ -96,16 +96,16 @@ export default function EventRegistrationModal({ event, onClose, onRegistered }:
       aria-labelledby="booking-title"
     >
       <div
-        className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-w-md w-full p-6 max-h-[92vh] overflow-y-auto"
+        className="bg-[#161616] border border-white/10 max-w-md w-full p-6 max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h3 id="booking-title" className="text-xl font-bold text-gray-900">
+            <h3 id="booking-title" className="text-xl font-bold text-white">
               {booked ? 'Spot reserved!' : event.title}
             </h3>
             {!booked && (
-              <p className="mt-1 text-sm text-gray-500 flex flex-wrap gap-x-3 gap-y-1">
+              <p className="mt-1 text-sm text-gray-400 flex flex-wrap gap-x-3 gap-y-1">
                 <span className="inline-flex items-center gap-1">
                   <Calendar size={14} /> {eventService.formatDate(event.date)}, {event.time}
                 </span>
@@ -115,18 +115,18 @@ export default function EventRegistrationModal({ event, onClose, onRegistered }:
               </p>
             )}
           </div>
-          <button onClick={onClose} className="p-2 -m-1 hover:bg-gray-100 rounded-lg transition-colors" aria-label="Close">
-            <X className="h-5 w-5 text-gray-500" />
+          <button onClick={onClose} className="p-2 -m-1 hover:bg-white/5 transition-colors" aria-label="Close">
+            <X className="h-5 w-5 text-gray-400" />
           </button>
         </div>
 
         {booked ? (
           <div className="text-center py-2">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle size={32} className="text-green-600" />
+            <div className="w-16 h-16 bg-green-500/15 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle size={32} className="text-green-400" />
             </div>
-            <p className="text-gray-700 mb-1">
-              Booking reference <span className="font-mono font-semibold">{booked.registration.ticketNumber}</span>
+            <p className="text-gray-300 mb-1">
+              Booking reference <span className="font-mono font-semibold text-white">{booked.registration.ticketNumber}</span>
             </p>
             <p className="text-sm text-gray-500 mb-6">
               {whatsappOpened
@@ -138,51 +138,51 @@ export default function EventRegistrationModal({ event, onClose, onRegistered }:
                 href={booked.whatsapp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3.5 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3.5 transition-colors"
               >
                 <MessageCircle size={20} />
                 {whatsappOpened ? 'Open WhatsApp again' : 'Send booking on WhatsApp'}
               </a>
             )}
-            <button onClick={onClose} className="mt-3 w-full py-2 text-gray-600 hover:text-fitness-primary transition-colors">
+            <button onClick={onClose} className="mt-3 w-full py-2 text-gray-400 hover:text-fitness-primary transition-colors">
               Done
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="bk-name" className="block text-sm font-medium text-gray-700 mb-1.5">Full name</label>
+              <label htmlFor="bk-name" className="block text-sm font-medium text-gray-400 mb-1.5">Full name</label>
               <input id="bk-name" type="text" required maxLength={100} autoComplete="name"
                 value={attendeeName} onChange={(e) => setAttendeeName(e.target.value)} className="form-input" />
             </div>
             <div>
-              <label htmlFor="bk-phone" className="block text-sm font-medium text-gray-700 mb-1.5">Phone (WhatsApp)</label>
+              <label htmlFor="bk-phone" className="block text-sm font-medium text-gray-400 mb-1.5">Phone (WhatsApp)</label>
               <input id="bk-phone" type="tel" required maxLength={20} autoComplete="tel" inputMode="tel"
                 value={attendeePhone} onChange={(e) => setAttendeePhone(e.target.value)}
                 placeholder="0712 345 678" className="form-input" />
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-700">People</span>
-              <div className="flex items-center rounded-xl border border-gray-200">
+              <span className="text-sm font-medium text-gray-400">People</span>
+              <div className="flex items-center border border-white/15">
                 <button type="button" onClick={() => setParticipants((n) => Math.max(1, n - 1))}
-                  className="p-2.5 hover:bg-gray-50 rounded-l-xl disabled:opacity-40" disabled={participants <= 1} aria-label="Fewer people">
+                  className="p-2.5 text-gray-300 hover:bg-white/5 disabled:opacity-40" disabled={participants <= 1} aria-label="Fewer people">
                   <Minus size={16} />
                 </button>
-                <span className="w-10 text-center font-semibold" aria-live="polite">{participants}</span>
+                <span className="w-10 text-center font-semibold text-white" aria-live="polite">{participants}</span>
                 <button type="button" onClick={() => setParticipants((n) => Math.min(maxParticipants, n + 1))}
-                  className="p-2.5 hover:bg-gray-50 rounded-r-xl disabled:opacity-40" disabled={participants >= maxParticipants} aria-label="More people">
+                  className="p-2.5 text-gray-300 hover:bg-white/5 disabled:opacity-40" disabled={participants >= maxParticipants} aria-label="More people">
                   <Plus size={16} />
                 </button>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-xl p-4 text-sm text-gray-600 flex justify-between gap-4">
+            <div className="bg-[#0E0E0E] border border-white/10 p-4 text-sm text-gray-400 flex justify-between gap-4">
               <span>{event.price > 0 ? `KES ${event.price.toLocaleString()} × ${participants}` : 'Free event'}</span>
-              {event.price > 0 && <span className="font-bold text-gray-900">KES {total.toLocaleString()}</span>}
+              {event.price > 0 && <span className="font-bold text-white">KES {total.toLocaleString()}</span>}
             </div>
 
             {formError && (
-              <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2 text-sm text-red-600">
+              <div role="alert" className="p-3 bg-red-500/10 border border-red-500/30 flex items-start gap-2 text-sm text-red-300">
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 {formError}
               </div>
@@ -191,7 +191,7 @@ export default function EventRegistrationModal({ event, onClose, onRegistered }:
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3.5 transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3.5 transition-colors disabled:opacity-60"
             >
               {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} />}
               {isSubmitting ? 'Booking…' : 'Book on WhatsApp'}

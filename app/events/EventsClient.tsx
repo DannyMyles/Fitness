@@ -4,13 +4,14 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Calendar, Clock, MapPin, Users,
-  Zap, ArrowRight, Heart, Loader2, AlertCircle, RefreshCw
+  ArrowRight, Heart, Loader2, AlertCircle, RefreshCw
 } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import CtaSection from '@/components/ui/CtaSection';
 import EmptyState from '@/components/ui/EmptyState';
 import EventRegistrationModal from '@/components/events/EventRegistrationModal';
 import { eventService, EventItem } from '@/app/api_services/eventService';
+import { usePageBanner } from '@/app/lib/usePageBanner';
 
 const processSteps = [
   { step: '01', title: 'Choose Event', description: 'Browse our upcoming events and select one that fits your goals.' },
@@ -20,6 +21,7 @@ const processSteps = [
 ];
 
 export default function EventsClient() {
+  const banner = usePageBanner('events');
 
   const [events, setEvents] = useState<EventItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -88,23 +90,23 @@ export default function EventsClient() {
 
       {/* Hero Section */}
       <PageHero
-        badge="Upcoming Sessions"
+        badge={banner.eyebrow || 'Upcoming Sessions'}
         badgeIcon={Calendar}
-        title="Fitness Events"
-        subtitle="Join our upcoming training sessions, workshops, and fitness events. Reserve your spot and be part of the community."
+        title={banner.title || 'Fitness Events'}
+        subtitle={banner.subtitle || 'Join our upcoming training sessions, workshops, and fitness events. Reserve your spot and be part of the community.'}
+        imageUrl={banner.imageUrl}
       />
       {/* Events List */}
-      <section className="pt-6 pb-16 md:py-20 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section className="pt-6 pb-16 md:py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Calendar size={16} />
-              <span>Reserve Your Spot</span>
+            <div className="badge justify-center mb-4">
+              Reserve Your Spot
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Upcoming <span className="text-gradient-mixed">Events</span>
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Upcoming <span className="text-fitness-primary">Events</span>
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               Don't miss out on these exciting fitness opportunities. Limited spots available!
             </p>
           </div>
@@ -140,7 +142,7 @@ export default function EventsClient() {
               >
                 {event.popular && (
                   <div className="absolute top-4 right-4 z-10">
-                    <span className="bg-gradient-to-r from-fitness-primary to-fitness-primary-dark text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="badge !text-white bg-[#0E0E0E]/90 px-2 py-1">
                       Popular
                     </span>
                   </div>
@@ -152,66 +154,58 @@ export default function EventsClient() {
                     alt={event.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
                   <div className="absolute top-4 left-4">
-                    <div className="bg-gradient-to-br from-fitness-primary to-fitness-primary-dark text-white px-4 py-2 rounded-xl font-bold shadow-fitness">
+                    <div className="bg-fitness-primary text-white px-4 py-2 font-bold">
                       {event.price > 0 ? `KES ${event.price.toLocaleString()}` : 'Free'}
                     </div>
                   </div>
                 </Link>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  <h3 className="text-xl font-bold text-white mb-2">
                     <Link href={`/events/${event.slug}`} className="hover:text-fitness-primary transition-colors">
                       {event.title}
                     </Link>
                   </h3>
-                  <p className="text-gray-700 mb-4 line-clamp-2">{event.description}</p>
+                  <p className="text-gray-400 mb-4 line-clamp-2">{event.description}</p>
 
                   <div className="space-y-2 mb-6">
-                    <div className="flex items-center gap-2 text-sm text-gray-800">
-                      <div className="w-6 h-6 bg-fitness-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Calendar size={12} className="text-fitness-primary" />
-                      </div>
+                    <div className="flex items-center gap-2 text-sm text-gray-300">
+                      <Calendar size={14} className="text-fitness-primary shrink-0" />
                       {eventService.formatDate(event.date)}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-800">
-                      <div className="w-6 h-6 bg-fitness-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Clock size={12} className="text-fitness-primary" />
-                      </div>
+                    <div className="flex items-center gap-2 text-sm text-gray-300">
+                      <Clock size={14} className="text-fitness-primary shrink-0" />
                       {event.time}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-800">
-                      <div className="w-6 h-6 bg-fitness-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <MapPin size={12} className="text-fitness-primary" />
-                      </div>
+                    <div className="flex items-center gap-2 text-sm text-gray-300">
+                      <MapPin size={14} className="text-fitness-primary shrink-0" />
                       {event.location}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-800">
-                      <div className="w-6 h-6 bg-fitness-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Users size={12} className="text-fitness-primary" />
-                      </div>
+                    <div className="flex items-center gap-2 text-sm text-gray-300">
+                      <Users size={14} className="text-fitness-primary shrink-0" />
                       {event.spotsRemaining > 0 ? `${event.spotsRemaining}/${event.maxSpots} spots left` : 'Fully booked'}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10">
                     <div className="flex items-center gap-2 min-w-0">
                       <div className="relative flex-shrink-0">
-                        <div className="w-10 h-10 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center">
+                        <div className="w-10 h-10 bg-fitness-primary rounded-full flex items-center justify-center">
                           <span className="text-white font-medium text-sm">
                             {event.trainers[0]?.split(' ').map(n => n[0]).join('').slice(0, 2)}
                           </span>
                         </div>
                         {event.trainers.length > 1 && (
-                          <span className="absolute -bottom-1 -right-1 w-5 h-5 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[10px] font-bold text-fitness-primary">
+                          <span className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#161616] border border-white/15 rounded-full flex items-center justify-center text-[10px] font-bold text-fitness-primary">
                             +{event.trainers.length - 1}
                           </span>
                         )}
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs text-gray-500">{event.trainers.length > 1 ? 'Trainers' : 'Trainer'}</p>
-                        <p className="text-sm font-medium text-gray-700 truncate">{event.trainers.join(', ')}</p>
+                        <p className="text-sm font-medium text-gray-300 truncate">{event.trainers.join(', ')}</p>
                       </div>
                     </div>
                     <button
@@ -234,17 +228,16 @@ export default function EventsClient() {
       </section>
 
       {/* How to Book Section */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-16 md:py-20 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Zap size={16} />
-              <span>Simple Process</span>
+            <div className="badge justify-center mb-4">
+              Simple Process
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              How to <span className="text-gradient-mixed">Book</span> an Event
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              How to <span className="text-fitness-primary">Book</span> an Event
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               Booking your spot is easy. Follow these simple steps to secure your place.
             </p>
           </div>
@@ -252,15 +245,12 @@ export default function EventsClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((item, index) => (
               <div key={index} className="relative text-center group">
-                <div className="relative bg-gray-50 rounded-3xl p-8 transition-all duration-500 group-hover:bg-white group-hover:shadow-fitness-lg group-hover:-translate-y-2">
-                  <div className="relative inline-flex items-center justify-center w-24 h-24 mb-6 group-hover:scale-110 transition-transform duration-500">
-                    <div className="absolute inset-0 rounded-full border-3 border-dashed border-fitness-primary/30 animate-rotate"></div>
-                    <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-fitness-primary to-fitness-primary-dark flex items-center justify-center shadow-fitness">
-                      <span className="text-2xl font-bold text-white drop-shadow-lg">{item.step}</span>
-                    </div>
+                <div className="relative bg-[#161616] border border-white/10 p-8 transition-colors duration-300 group-hover:border-fitness-primary">
+                  <div className="relative inline-flex items-center justify-center w-16 h-16 mb-6 bg-fitness-primary group-hover:scale-110 transition-transform duration-500">
+                    <span className="text-2xl font-bold text-white">{item.step}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                  <p className="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">{item.description}</p>
+                  <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+                  <p className="text-gray-400 transition-colors duration-300">{item.description}</p>
                 </div>
                 {index < processSteps.length - 1 && (
                   <div className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-[calc(100%+1rem)] text-fitness-primary">

@@ -1,5 +1,20 @@
 import { api } from "../lib/api"
 
+export interface ServicePackage {
+  id?: number
+  name: string
+  description?: string | null
+  priceAmount?: number | null
+  pricingType?: 'fixed' | 'per_person' | 'quote'
+  priceLabel?: string | null
+  minParticipants?: number | null
+  maxParticipants?: number | null
+  features: string[]
+  popular?: boolean
+  order?: number
+  active?: boolean
+}
+
 export interface Training {
   id: string
   title: string
@@ -13,6 +28,7 @@ export interface Training {
   popular: boolean
   order: number
   published: boolean
+  packages?: ServicePackage[]
   createdAt: string
   updatedAt: string
 }
@@ -40,6 +56,7 @@ export interface CreateTrainingRequest {
   popular?: boolean
   order?: number
   published?: boolean
+  packages?: ServicePackage[]
 }
 
 export interface UpdateTrainingRequest extends Partial<CreateTrainingRequest> {}
@@ -60,6 +77,7 @@ function toFormData(data: CreateTrainingRequest | UpdateTrainingRequest): FormDa
   } else if (data.imageUrl) {
     formData.append('imageUrl', data.imageUrl)
   }
+  if (data.packages !== undefined) formData.append('packages', JSON.stringify(data.packages))
   return formData
 }
 

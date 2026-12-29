@@ -59,16 +59,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
-      {/* soft brand glow */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-fitness-primary/20 blur-3xl" aria-hidden />
+    <footer className="relative overflow-hidden bg-[#0E0E0E] text-white">
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rotate-45 bg-fitness-primary/90" aria-hidden />
 
       <div className="container relative mx-auto px-4">
         {/* CTA band */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 py-14 md:flex-row md:items-end md:py-20">
           <div className="reveal max-w-xl">
             <p className="eyebrow text-fitness-primary-light">Ready when you are</p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase italic leading-[1.0] tracking-tight md:text-5xl">
               Your strongest season <span className="text-fitness-primary">starts now.</span>
             </h2>
           </div>
@@ -77,7 +76,7 @@ export default function Footer() {
               href={whatsappLink("Hi Marksila254! I'd like to start training.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary rounded-full! inline-flex items-center gap-2"
+              className="btn-primary inline-flex items-center gap-2"
             >
               <MessageCircle size={18} /> Chat on WhatsApp
             </a>
@@ -104,7 +103,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-fitness-primary hover:bg-fitness-primary hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/70 transition-colors hover:border-fitness-primary hover:bg-fitness-primary hover:text-white"
                 >
                   <Icon size={18} />
                 </a>
@@ -137,11 +136,11 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white/40">Weekly tips, no spam</h3>
             {state === 'done' ? (
-              <p className="flex items-center gap-2 rounded-2xl bg-white/5 p-4 text-green-400">
+              <p className="flex items-center gap-2 border border-white/10 bg-white/5 p-4 text-green-400">
                 <CheckCircle size={18} /> You’re in — check your inbox soon.
               </p>
             ) : (
-              <form onSubmit={subscribe} className="flex rounded-full bg-white/[0.06] p-1.5 ring-1 ring-white/10 focus-within:ring-fitness-primary">
+              <form onSubmit={subscribe} className="flex border border-white/15 focus-within:border-fitness-primary">
                 <label htmlFor="footer-email" className="sr-only">Email address</label>
                 <input
                   id="footer-email"
@@ -156,7 +155,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={state === 'sending'}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-fitness-primary px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-fitness-primary-dark disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 bg-fitness-primary px-4 py-2.5 text-sm font-bold uppercase tracking-wide transition-colors hover:bg-fitness-primary-dark disabled:opacity-60"
                 >
                   {state === 'sending' ? <Loader2 size={16} className="animate-spin" /> : <ArrowUpRight size={16} />}
                   Subscribe

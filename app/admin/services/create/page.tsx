@@ -19,6 +19,7 @@ import toast from 'react-hot-toast'
 import { CreateTrainingRequest, trainingService } from '@/app/api_services/trainingService'
 import { useDocumentTitle } from '@/app/lib/useDocumentTitle'
 import PriceInput from '@/components/ui/PriceInput'
+import ServicePackagesEditor from '@/components/admin/ServicePackagesEditor'
 
 const iconOptions = ['Dumbbell', 'Heart', 'Zap', 'Clock', 'Users', 'Award', 'Star', 'CheckCircle']
 const colorOptions = [
@@ -49,6 +50,7 @@ export default function CreateServicePage() {
     popular: false,
     order: 0,
     published: true,
+    packages: [],
   })
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -102,6 +104,9 @@ export default function CreateServicePage() {
       const payload: CreateTrainingRequest = {
         ...formData,
         features: formData.features.map((f) => f.trim()).filter(Boolean),
+        packages: (formData.packages ?? [])
+          .filter((p) => p.name.trim())
+          .map((p) => ({ ...p, features: p.features.map((f) => f.trim()).filter(Boolean) })),
       }
       await trainingService.createTraining(payload)
       toast.success('Service created successfully!')
@@ -312,6 +317,11 @@ export default function CreateServicePage() {
             />
             <p className="mt-2 text-xs text-gray-500">Upload a file (max 5MB) or paste an existing image path/URL</p>
           </div>
+
+          <ServicePackagesEditor
+            packages={formData.packages ?? []}
+            onChange={(packages) => setFormData({ ...formData, packages })}
+          />
         </div>
 
         {/* Sidebar */}

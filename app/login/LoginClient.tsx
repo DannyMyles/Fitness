@@ -72,16 +72,16 @@ export default function LoginClient() {
     <div className="min-h-screen bg-gradient-to-br from-fitness-dark via-fitness-secondary to-fitness-dark flex items-center justify-center p-4">
       {/* Background Pattern */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-fitness-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-fitness-accent/20 rounded-full blur-3xl"></div>
+        <div className="absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/10"></div>
+        <div className="absolute -bottom-16 -left-16 h-80 w-80 rotate-45 bg-fitness-primary/5"></div>
       </div>
 
       <div className="relative w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-3">
-              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto" />
+            <div className="w-24 h-24 bg-[#161616] border border-white/10 flex items-center justify-center p-3">
+              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto brightness-0 invert" />
             </div>
             <div className="text-left">
               <span className="text-2xl font-bold text-white">Marksila<span className="text-fitness-primary">254</span></span>
@@ -91,23 +91,23 @@ export default function LoginClient() {
         </div>
 
         {/* Login Form */}
-        <div className="bg-white rounded-2xl shadow-fitness-lg p-8">
+        <div className="bg-[#161616] border border-white/10 p-8">
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-fitness-dark mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Sign in to access your account</p>
+            <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Welcome Back</h1>
+            <p className="text-gray-400">Sign in to access your account</p>
           </div>
 
           {sessionExpired && !error && (
-            <div role="status" className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
+            <div role="status" className="mb-6 p-4 bg-amber-500/10 border border-amber-500/30 text-sm text-amber-400">
               Your session has expired. Please sign in again to continue.
             </div>
           )}
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
+            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30">
               <div className="flex items-center gap-3">
-                <AlertCircle size={20} className="text-red-500 shrink-0" />
-                <p className="text-sm text-red-600">{error}</p>
+                <AlertCircle size={20} className="text-red-400 shrink-0" />
+                <p className="text-sm text-red-400">{error}</p>
               </div>
               {needsVerification && !resendMessage && (
                 <button
@@ -126,20 +126,20 @@ export default function LoginClient() {
                   )}
                 </button>
               )}
-              {resendMessage && <p className="mt-3 text-sm text-fitness-dark">{resendMessage}</p>}
+              {resendMessage && <p className="mt-3 text-sm text-gray-300">{resendMessage}</p>}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
               <div className="relative">
-                <Mail size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Mail size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-4"
                   placeholder="admin@marksila254.com"
                   required
                 />
@@ -147,21 +147,21 @@ export default function LoginClient() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
               <div className="relative">
-                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Lock size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-12 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-fitness-primary transition-colors"
+                  className="form-input !pl-12 !pr-12"
                   placeholder="••••••••"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-300"
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
@@ -170,8 +170,8 @@ export default function LoginClient() {
 
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-fitness-primary focus:ring-fitness-primary" />
-                <span className="text-sm text-gray-600">Remember me</span>
+                <input type="checkbox" className="w-4 h-4 border-gray-500 bg-[#0E0E0E] text-fitness-primary focus:ring-fitness-primary" />
+                <span className="text-sm text-gray-400">Remember me</span>
               </label>
               <Link href="/forgot-password" className="text-sm text-fitness-primary hover:underline">
                 Forgot password?
@@ -195,7 +195,7 @@ export default function LoginClient() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-400">
               Don't have an account?{' '}
               <Link
                 href={callbackUrl ? `/register?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/register'}

@@ -1,32 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { whatsappLink } from '@/app/lib/backend';
-import { Dumbbell, Heart, Zap, Clock, Users, Award, CheckCircle, Star, ArrowRight, Loader2, RefreshCw, AlertCircle, type LucideIcon, MessageCircle } from 'lucide-react';
+import { Dumbbell, Heart, Zap, Clock, Users, Award, CheckCircle, Star, ArrowRight, Loader2, RefreshCw, AlertCircle, type LucideIcon, MessageCircle, Quote } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import CtaSection from '@/components/ui/CtaSection';
 import EmptyState from '@/components/ui/EmptyState';
 import { Training, trainingService } from '@/app/api_services/trainingService';
+import { usePageBanner } from '@/app/lib/usePageBanner';
 
 const iconMap: Record<string, LucideIcon> = { Dumbbell, Heart, Zap, Clock, Users, Award, Star, CheckCircle };
-const colorPalette = [
-  'from-orange-500 to-red-500',
-  'from-fitness-primary-dark to-fitness-primary',
-  'from-green-500 to-emerald-500',
-  'from-purple-500 to-pink-500',
-  'from-blue-500 to-indigo-500',
-  'from-yellow-500 to-orange-500',
-];
-
-const benefits = [
-  'Certified & experienced trainer',
-  'Personalized approach for every client',
-  'Modern training techniques',
-  'Flexible scheduling options',
-  'Online & in-person sessions',
-  'Ongoing support & motivation'
-];
 
 const processSteps = [
   { step: '01', title: 'Consultation', description: 'Free initial consultation to discuss your goals and assess your needs.' },
@@ -36,6 +19,7 @@ const processSteps = [
 ];
 
 export default function ServicesClient() {
+  const banner = usePageBanner('services');
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [trainings, setTrainings] = useState<Training[]>([]);
   const [isLoadingTrainings, setIsLoadingTrainings] = useState(true);
@@ -60,24 +44,24 @@ export default function ServicesClient() {
     <div className="pt-0">
       {/* Hero Section */}
       <PageHero
-        badge="Professional Services"
+        badge={banner.eyebrow || 'Professional Services'}
         badgeIcon={Zap}
-        title="My Services"
-        subtitle="Professional fitness services tailored to help you achieve your health and wellness goals."
+        title={banner.title || 'My Services'}
+        subtitle={banner.subtitle || 'Professional fitness services tailored to help you achieve your health and wellness goals.'}
+        imageUrl={banner.imageUrl}
       />
         
       {/* Services Grid */}
-      <section className="py-20 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section className="py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Zap size={16} />
-              <span>Training Programs</span>
+            <div className="badge justify-center mb-4">
+              Training Programs
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Choose Your <span className="text-gradient-mixed">Fitness Path</span>
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Choose Your <span className="text-fitness-primary">Fitness Path</span>
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               Select from a variety of training options designed to fit your lifestyle and goals.
             </p>
           </div>
@@ -102,73 +86,70 @@ export default function ServicesClient() {
               action={{ label: 'Contact Me', href: '/contact' }}
             />
           ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {trainings.map((training, index) => {
               const Icon = (training.icon && iconMap[training.icon]) || Dumbbell;
-              const color = training.color || colorPalette[index % colorPalette.length];
               return (
               <div
                 key={training.id}
-                className={`service-card group flex flex-col sm:flex-row ${hoveredCard === index ? 'ring-2 ring-fitness-primary' : ''}`}
+                className={`card-fitness group flex flex-col overflow-hidden ${hoveredCard === index ? 'ring-2 ring-fitness-primary' : ''}`}
                 onMouseEnter={() => setHoveredCard(index)}
                 onMouseLeave={() => setHoveredCard(null)}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                {/* Popular Badge */}
-                {training.popular && (
-                  <div className="absolute top-4 right-4 z-10">
-                    <span className="bg-gradient-to-r from-fitness-primary to-fitness-primary-dark text-white text-xs font-bold px-3 py-1 rounded-full">
-                      Popular
-                    </span>
-                  </div>
-                )}
-
-                <div className="relative h-52 sm:h-auto sm:w-2/5 shrink-0 overflow-hidden service-card-image">
+                <div className="relative h-52 overflow-hidden">
                   <img
                     src={training.image}
                     alt={training.title}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className={`absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-gray-900/80 via-gray-900/20 to-transparent`}></div>
-                  <div className={`absolute bottom-4 left-4 w-14 h-14 bg-gradient-to-br ${color} rounded-xl flex items-center justify-center transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-6`}>
-                    <Icon size={28} className="text-white" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                  {training.popular && (
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className="badge !text-white bg-fitness-primary px-3 py-1">
+                        Popular
+                      </span>
+                    </div>
+                  )}
+                  <div className="absolute bottom-4 left-4">
+                    <span className="inline-block bg-fitness-primary text-white font-bold px-4 py-1.5 text-sm">
+                      {training.price}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-4 right-4 w-11 h-11 bg-fitness-dark border border-white/15 flex items-center justify-center transform transition-all duration-500 group-hover:scale-110">
+                    <Icon size={20} className="text-fitness-primary-light" />
                   </div>
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{training.title}</h3>
-                  <p className="text-gray-700 mb-4">{training.description}</p>
+                  <h3 className="text-xl font-bold text-white mb-2">{training.title}</h3>
+                  <p className="text-gray-400 mb-4">{training.description}</p>
 
                   <div className="space-y-2 mb-6">
                     {training.features.map((feature, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 text-sm text-gray-700 transition-all duration-300"
+                        className="flex items-center gap-2 text-sm text-gray-300 transition-all duration-300"
                         style={{
                           transform: hoveredCard === index ? 'translateX(5px)' : 'translateX(0)',
                           opacity: hoveredCard === index ? 1 : 0.8
                         }}
                       >
-                        <div className="w-5 h-5 bg-gradient-to-br from-fitness-primary/20 to-fitness-primary-dark/20 rounded-full flex items-center justify-center flex-shrink-0">
-                          <CheckCircle size={12} className="text-fitness-primary" />
-                        </div>
+                        <CheckCircle size={14} className="text-fitness-primary shrink-0" />
                         {feature}
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 mt-auto border-t border-gray-100">
-                    <span className="text-gradient-primary font-bold">{training.price}</span>
-                    <a
-                      href={whatsappLink(`Hi Marksila254! I'd like to start ${training.title} (${training.price}). When can we begin?`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1ebe5b] transition-colors"
-                    >
-                      <MessageCircle size={16} />
-                      Get Started
-                    </a>
-                  </div>
+                  <a
+                    href={whatsappLink(`Hi Marksila254! I'd like to start ${training.title} (${training.price}). When can we begin?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto pt-4 border-t border-white/10 flex items-center justify-center gap-1.5 bg-[#25D366] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#1ebe5b] transition-colors"
+                  >
+                    <MessageCircle size={16} />
+                    Get Started
+                  </a>
                 </div>
               </div>
               );
@@ -178,96 +159,100 @@ export default function ServicesClient() {
         </div>
       </section>
 
-      {/* Why Choose Me */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="relative enter-left">
-              <div className="relative rounded-3xl overflow-hidden shadow-fitness-lg">
-                <img
-                  src="/images/029.JPG"
-                  alt="Fitness Training"
-                  className="w-full h-auto"
-                />
-              </div>
-              
-              {/* Floating Card */}
-              <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark text-white rounded-2xl p-6 shadow-fitness-lg animate-bounce-slow">
-                <div className="flex items-center gap-3">
-                  <div className="bg-white/20 p-3 rounded-xl">
-                    <Star size={28} className="text-white" />
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">4.9/5</div>
-                    <div className="text-sm text-white/90">Client Rating</div>
-                  </div>
+      {/* Pricing Packages — one section per service that has priced tiers set up in the admin */}
+      {trainings
+        .filter((t) => (t.packages?.length ?? 0) > 0)
+        .map((training, sectionIndex) => {
+          const packages = [...(training.packages ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+          return (
+            <section key={training.id} className={`py-20 ${sectionIndex % 2 === 0 ? 'bg-[#0E0E0E]' : 'section-tint'}`}>
+              <div className="container mx-auto px-4">
+                <div className="text-center mb-16">
+                  <div className="badge justify-center mb-4">Membership Packages</div>
+                  <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+                    {training.title} <span className="text-fitness-primary">Rates</span>
+                  </h2>
+                  <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Pick the package that matches your schedule and goals.
+                  </p>
                 </div>
-              </div>
 
-              {/* Decorative elements */}
-              <div className="absolute -top-6 -left-6 w-24 h-24 bg-gradient-to-br from-fitness-primary/20 to-fitness-primary-dark/20 rounded-full blur-2xl"></div>
-            </div>
-
-            <div className="enter-right">
-              <div className="inline-flex items-center gap-2 badge mb-4">
-                <Zap size={16} />
-                <span>Why Train With Me</span>
-              </div>
-              
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Achieve More With <span className="text-gradient-mixed">Expert Guidance</span>
-              </h2>
-              
-              <p className="text-gray-700 mb-8 leading-relaxed">
-                With over 10 years of experience and hundreds of satisfied clients, I bring 
-                expertise, passion, and personalized attention to every training session.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {benefits.map((benefit, index) => (
-                  <div 
-                    key={index}
-                    className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gradient-to-r hover:from-fitness-primary/5 hover:to-fitness-primary-dark/5 transition-all duration-300"
-                  >
-                    <div className="w-8 h-8 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-lg flex items-center justify-center flex-shrink-0">
-                      <CheckCircle size={16} className="text-white" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {packages.map((pkg) => (
+                    <div
+                      key={pkg.id ?? pkg.name}
+                      className={`card-fitness !p-6 flex flex-col ${pkg.popular ? 'ring-2 ring-fitness-primary' : ''}`}
+                    >
+                      {pkg.popular && (
+                        <span className="badge !text-white bg-fitness-primary self-start px-3 py-1 mb-4">
+                          Most Popular
+                        </span>
+                      )}
+                      <h3 className="text-xl font-bold text-white mb-1">{pkg.name}</h3>
+                      {pkg.priceAmount != null && (
+                        <p className="mb-5 flex items-baseline gap-1">
+                          <span className="text-xs text-gray-500">KES</span>
+                          <span className="text-3xl font-display font-extrabold text-fitness-primary">
+                            {pkg.priceAmount.toLocaleString()}
+                          </span>
+                        </p>
+                      )}
+                      <div className="space-y-2 mb-6 flex-1">
+                        {pkg.features.map((f, i) => (
+                          <div key={i} className="flex items-start gap-2 text-sm text-gray-300">
+                            <CheckCircle size={14} className="text-fitness-primary shrink-0 mt-0.5" />
+                            {f}
+                          </div>
+                        ))}
+                      </div>
+                      <a
+                        href={whatsappLink(
+                          `Hi Marksila254! I'd like to sign up for the ${pkg.name} (${training.title})${
+                            pkg.priceAmount ? ` at KES ${pkg.priceAmount.toLocaleString()}` : ''
+                          }.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary mt-auto w-full justify-center"
+                      >
+                        Get Started
+                      </a>
                     </div>
-                    <span className="font-medium text-gray-700">{benefit}</span>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              <div className="mt-8">
-                <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
-                  Start Your Journey
-                  <ArrowRight size={20} />
-                </Link>
+                <p className="text-center text-gray-500 text-sm mt-8">
+                  Couple rates available — ask on WhatsApp for details.
+                </p>
               </div>
-            </div>
-          </div>
+            </section>
+          );
+        })}
+
+      {/* Quote Band */}
+      <section className="relative bg-fitness-dark py-16 md:py-20 overflow-hidden">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/90" aria-hidden />
+        <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+          <Quote size={40} className="text-fitness-primary mx-auto mb-6 opacity-60" />
+          <p className="text-xl md:text-2xl font-display font-medium text-white leading-relaxed">
+            Every program here is built the same way I train myself: with real structure, honest effort, and a plan that fits your life — not the other way around.
+          </p>
+          <p className="mt-6 text-fitness-primary-light font-semibold">— Marksila254</p>
         </div>
       </section>
 
-      {/* Process Section - Enhanced */}
-      <section className="py-24 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5 relative overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-1/4 w-72 h-72 bg-fitness-primary/5 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-fitness-accent/5 rounded-full blur-3xl animate-float-delayed"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-br from-fitness-primary/3 to-fitness-primary-dark/3 rounded-full blur-3xl animate-pulse-glow"></div>
-        </div>
-
+      {/* Process Section */}
+      <section className="py-24 section-tint relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 badge mb-4">
-              <Zap size={16} />
-              <span>How It Works</span>
+            <div className="badge justify-center mb-4">
+              How It Works
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Simple Steps to <span className="text-gradient-mixed">Success</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+              Simple Steps to <span className="text-fitness-primary">Success</span>
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               Begin your fitness transformation in just four easy steps.
             </p>
           </div>
@@ -275,88 +260,25 @@ export default function ServicesClient() {
           {/* Process Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((item, index) => (
-              <div 
+              <div
                 key={index}
                 className="relative text-center group"
               >
-                {/* Step Card Container - Enhanced with 3D effect */}
-                <div className="relative bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-lg border border-white/50 hover:shadow-fitness-lg transition-all duration-500 group-hover:-translate-y-2">
-                  {/* Gradient Border Effect on Hover */}
-                  <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${
-                    index % 2 === 0 ? 'from-fitness-primary via-fitness-primary-dark to-fitness-primary' : 
-                    'from-fitness-primary-dark via-fitness-primary to-fitness-primary-dark'
-                  } opacity-0 group-hover:opacity-20 blur-xl transition-all duration-500`}></div>
-                  
-                  {/* Inner Glow */}
-                  <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${
-                    index % 2 === 0 ? 'from-fitness-primary/5 to-fitness-primary-dark/5' : 
-                    'from-fitness-primary-dark/5 to-fitness-primary/5'
-                  } opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-                  
-                  {/* Step Circle - Redesigned with cleaner layers */}
-                  <div className="relative inline-flex items-center justify-center w-32 h-32 mb-6 group-hover:scale-110 transition-transform duration-500">
-                    {/* Outer Ring - Rotating Dashed */}
-                    <div className="absolute inset-0 rounded-full border-3 border-dashed border-fitness-primary opacity-30 animate-rotate"></div>
-                    
-                    {/* Middle Ring - Gradient Glow */}
-                    <div className={`absolute inset-2 rounded-full bg-gradient-to-br ${
-                      index % 2 === 0 ? 'from-fitness-primary/20 to-fitness-primary-dark/20' : 
-                      'from-fitness-primary-dark/20 to-fitness-primary/20'
-                    } border-2 border-white/30`}></div>
-                    
-                    {/* Inner Circle - Glassmorphism with Number */}
-                    <div className="relative w-24 h-24 rounded-full flex items-center justify-center overflow-hidden shadow-fitness">
-                      {/* Gradient Background */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${
-                        index % 2 === 0 ? 'from-fitness-primary to-fitness-primary-dark' : 
-                        'from-fitness-primary-dark to-fitness-primary'
-                      }`}></div>
-                      
-                      {/* Glass Overlay */}
-                      <div className="absolute inset-0 bg-white/20 backdrop-blur-sm"></div>
-                      
-                      {/* Number */}
-                      <span className="relative z-10 text-3xl font-bold text-white drop-shadow-lg">{item.step}</span>
-                    </div>
-                    
-                    {/* Floating Particles on Hover */}
-                    <div className="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-fitness-primary opacity-0 group-hover:opacity-100 group-hover:animate-ping transition-all duration-300 shadow-lg"></div>
-                    <div className="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-white opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-300 delay-150 shadow-md"></div>
+                <div className="relative bg-[#0E0E0E] border border-white/10 p-8 transition-colors duration-300 group-hover:border-fitness-primary">
+                  {/* Step Circle */}
+                  <div className="relative inline-flex items-center justify-center w-16 h-16 mb-6 bg-fitness-primary group-hover:scale-110 transition-transform duration-500">
+                    <span className="text-2xl font-bold text-white">{item.step}</span>
                   </div>
-                  
-                  {/* Title with Gradient Hover */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-gradient-mixed transition-all duration-300">{item.title}</h3>
-                  
-                  {/* Description */}
-                  <p className="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">{item.description}</p>
+
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-fitness-primary transition-all duration-300">{item.title}</h3>
+                  <p className="text-gray-400 transition-colors duration-300">{item.description}</p>
                 </div>
-                
-                {/* Enhanced Arrow Connector - Desktop Only */}
+
+                {/* Arrow Connector - Desktop Only */}
                 {index < processSteps.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-[calc(100%+1rem)] z-20">
-                    {/* Animated Path Connector */}
-                    <div className="flex items-center">
-                      {/* Line with Gradient Flow */}
-                      <div className="relative h-1 w-20 overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-r from-fitness-primary to-fitness-primary-dark rounded-full"></div>
-                        {/* Animated shine effect */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                      </div>
-                      
-                      {/* Arrow Icon with Glow */}
-                      <div className="relative text-fitness-primary">
-                        <div className="absolute inset-0 blur-sm bg-fitness-primary opacity-50"></div>
-                        <ArrowRight size={24} className="relative" />
-                      </div>
-                      
-                      {/* Second Line */}
-                      <div className="relative h-1 w-16 overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-r from-fitness-primary-dark to-fitness-primary rounded-full opacity-70"></div>
-                      </div>
-                      
-                      {/* Pulsing Dot at End */}
-                      <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-fitness-primary opacity-50 animate-pulse"></div>
-                    </div>
+                  <div className="hidden lg:flex absolute top-1/2 -translate-y-1/2 left-[calc(100%+1rem)] z-20 items-center">
+                    <div className="h-0.5 w-16 bg-fitness-primary"></div>
+                    <ArrowRight size={20} className="text-fitness-primary -ml-1" />
                   </div>
                 )}
               </div>

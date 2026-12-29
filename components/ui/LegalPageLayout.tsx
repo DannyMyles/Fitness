@@ -20,7 +20,7 @@ export default function LegalPageLayout({
   return (
     <div className="pt-0">
       <PageHero badge="Legal" badgeIcon={Icon} title={title} subtitle={subtitle} />
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <p className="text-sm text-gray-500 mb-8">Last updated: {lastUpdated}</p>

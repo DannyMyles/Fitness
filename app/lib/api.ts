@@ -427,6 +427,11 @@ class ApiClient {
           { requiresAuth: false }
         ),
     },
+
+    app: {
+      get: () =>
+        this.request('/api/v1/app', { requiresAuth: false }),
+    },
   }
 
   // Protected endpoints (requires auth)
@@ -642,6 +647,27 @@ class ApiClient {
           method: 'POST',
           body: JSON.stringify(data),
         }),
+    },
+
+    app: {
+      get: () =>
+        this.request('/api/v1/app/admin'),
+
+      update: (data: unknown) =>
+        this.request('/api/v1/app', {
+          method: 'PUT',
+          body: JSON.stringify(data),
+        }),
+
+      uploadImage: (file: File) => {
+        const formData = new FormData();
+        formData.append('image', file);
+        return this.request('/api/v1/app/image', {
+          method: 'POST',
+          body: formData,
+          headers: {},
+        });
+      },
     },
   }
 }

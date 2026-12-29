@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Kumbh_Sans, Kanit } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/ui/SiteChrome";
 import AuthProvider from "./providers/AuthProvider";
 import RevealObserver from "@/components/ui/RevealObserver";
 
-const inter = Inter({ 
+const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const montserrat = Montserrat({ 
+const kanit = Kanit({
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
 });
 
@@ -78,14 +79,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${kumbhSans.variable} ${kanit.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         {/* Lets CSS hide .reveal content only when JS is running to reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="min-h-screen bg-fitness-light font-sans">
+      <body className="min-h-screen bg-[#0E0E0E] font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}

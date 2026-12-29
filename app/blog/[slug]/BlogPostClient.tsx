@@ -45,27 +45,27 @@ export default function BlogPostClient({ slug }: { slug: string }) {
 
   if (error || !blog) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h1 className="text-2xl font-bold text-fitness-dark mb-2">Post Not Found</h1>
-        <p className="text-gray-600 mb-6">{error || 'This post could not be found.'}</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 bg-[#0E0E0E]">
+        <h1 className="text-2xl font-display font-extrabold uppercase italic text-white mb-2">Post Not Found</h1>
+        <p className="text-gray-400 mb-6">{error || 'This post could not be found.'}</p>
         <Link href="/blog" className="btn-fitness">Back to Blog</Link>
       </div>
     );
   }
 
   return (
-    <div className="pt-8 pb-20 bg-white">
+    <div className="pt-8 pb-20 bg-[#0E0E0E]">
       <div className="container mx-auto px-4 max-w-3xl">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-fitness-primary font-medium hover:text-fitness-primary-dark transition-colors mb-6">
+        <Link href="/blog" className="inline-flex items-center gap-2 text-fitness-primary font-medium hover:text-fitness-primary-light transition-colors mb-6">
           <ArrowLeft size={18} />
           Back to Blog
         </Link>
 
-        <span className="inline-block bg-fitness-primary text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <span className="badge mb-4">
           {blog.category}
         </span>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-fitness-dark mb-4">{blog.title}</h1>
+        <h1 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.05] text-white mb-4">{blog.title}</h1>
 
         <div className="flex flex-wrap items-center gap-5 text-sm text-gray-500 mb-8">
           <span className="flex items-center gap-1.5">
@@ -85,33 +85,33 @@ export default function BlogPostClient({ slug }: { slug: string }) {
         </div>
 
         {blog.imageInfo?.hasImage && (
-          <div className="rounded-2xl overflow-hidden mb-8 bg-gray-100">
+          <div className="overflow-hidden mb-8 bg-[#1F1F1F] border border-white/10">
             <img src={blogService.getBlogImageUrl(blog)} alt={blog.title} className="w-full h-auto object-cover" />
           </div>
         )}
 
-        <div className="prose prose-lg max-w-none text-gray-700 whitespace-pre-wrap leading-relaxed">
+        <div className="prose prose-lg prose-invert max-w-none text-gray-300 whitespace-pre-wrap leading-relaxed">
           {blog.content}
         </div>
 
         {blog.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-8">
             {blog.tags.map((tag) => (
-              <span key={tag} className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full">
+              <span key={tag} className="px-3 py-1 border border-white/15 text-gray-400 text-sm">
                 #{tag}
               </span>
             ))}
           </div>
         )}
 
-        <div className="flex items-center justify-between mt-10 pt-6 border-t border-gray-100">
+        <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/10">
           <button
             onClick={handleLike}
             disabled={liked}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 px-5 py-2.5 border font-medium transition-colors ${
               liked
-                ? 'bg-fitness-primary/10 text-fitness-primary'
-                : 'bg-gray-100 text-gray-600 hover:bg-fitness-primary/10 hover:text-fitness-primary'
+                ? 'border-fitness-primary bg-fitness-primary/10 text-fitness-primary'
+                : 'border-white/15 text-gray-400 hover:border-fitness-primary hover:text-fitness-primary'
             }`}
           >
             <Heart size={18} className={liked ? 'fill-fitness-primary' : ''} />

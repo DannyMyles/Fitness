@@ -35,34 +35,34 @@ export default function UnsubscribeClient() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-fitness-dark via-fitness-secondary to-fitness-dark flex items-center justify-center p-4">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-fitness-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-fitness-accent/20 rounded-full blur-3xl"></div>
+        <div className="absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/10"></div>
+        <div className="absolute -bottom-16 -left-16 h-80 w-80 rotate-45 bg-fitness-primary/5"></div>
       </div>
 
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-3">
-              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto" />
+            <div className="w-24 h-24 bg-[#161616] border border-white/10 flex items-center justify-center p-3">
+              <Image src="/images/logo.svg" alt="Marksila 254" width={160} height={130} className="w-full h-auto brightness-0 invert" />
             </div>
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-fitness-lg p-8">
+        <div className="bg-[#161616] border border-white/10 p-8">
           {status === 'loading' && (
             <div className="text-center py-4">
               <Loader2 size={32} className="mx-auto animate-spin text-fitness-primary mb-6" />
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Unsubscribing…</h1>
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Unsubscribing…</h1>
             </div>
           )}
 
           {status === 'success' && (
             <div className="text-center py-4">
-              <div className="w-16 h-16 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-fitness-primary flex items-center justify-center mx-auto mb-6">
                 <CheckCircle size={32} className="text-white" />
               </div>
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">You're unsubscribed</h1>
-              <p className="text-gray-600 mb-6">{email} won't receive any more newsletter emails from us.</p>
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">You're unsubscribed</h1>
+              <p className="text-gray-400 mb-6">{email} won't receive any more newsletter emails from us.</p>
               <Link href="/" className="btn-primary inline-flex items-center justify-center py-3 px-6">
                 Back to Website
               </Link>
@@ -71,11 +71,11 @@ export default function UnsubscribeClient() {
 
           {status === 'error' && (
             <div className="text-center py-4">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <AlertCircle size={32} className="text-red-500" />
+              <div className="w-16 h-16 bg-red-500/10 flex items-center justify-center mx-auto mb-6">
+                <AlertCircle size={32} className="text-red-400" />
               </div>
-              <h1 className="text-2xl font-bold text-fitness-dark mb-2">Something Went Wrong</h1>
-              <p className="text-gray-600">{error}</p>
+              <h1 className="text-2xl font-extrabold uppercase italic text-white mb-2">Something Went Wrong</h1>
+              <p className="text-gray-400">{error}</p>
             </div>
           )}
         </div>

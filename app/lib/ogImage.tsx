@@ -11,7 +11,7 @@ export function BrandOgCard() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundImage: 'linear-gradient(135deg, #FF6B35 0%, #E55A2B 50%, #D44A1B 100%)',
+        backgroundImage: 'linear-gradient(135deg, #FF6B00 0%, #E05A00 50%, #D44A00 100%)',
         fontFamily: 'sans-serif',
       }}
     >
@@ -27,7 +27,7 @@ export function BrandOgCard() {
           marginBottom: 40,
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 700, color: '#FF6B35' }}>M</div>
+        <div style={{ fontSize: 72, fontWeight: 700, color: '#FF6B00' }}>M</div>
       </div>
       <div style={{ display: 'flex', fontSize: 76, fontWeight: 700, color: 'white', letterSpacing: -1 }}>
         Marksila254

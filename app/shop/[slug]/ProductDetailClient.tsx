@@ -99,9 +99,9 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
   if (error || !product) {
     return (
-      <div className="container mx-auto px-4 py-32 text-center">
-        <AlertCircle size={40} className="mx-auto text-gray-300 mb-4" />
-        <p className="text-gray-600 mb-6">{error || 'Product not found.'}</p>
+      <div className="container mx-auto px-4 py-32 text-center bg-[#0E0E0E]">
+        <AlertCircle size={40} className="mx-auto text-gray-600 mb-4" />
+        <p className="text-gray-400 mb-6">{error || 'Product not found.'}</p>
         <Link href="/shop" className="btn-fitness inline-flex items-center gap-2">
           <ArrowLeft size={18} />
           Back to Shop
@@ -111,7 +111,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="pt-0 bg-gray-50">
+    <div className="pt-0 bg-[#0E0E0E]">
       {productJsonLd && (
         <script
           type="application/ld+json"
@@ -167,14 +167,14 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
             </>
           )}
           <span>/</span>
-          <span className="text-gray-800 font-medium truncate">{product.name}</span>
+          <span className="text-gray-300 font-medium truncate">{product.name}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Gallery */}
           <div>
             <div
-              className="relative h-80 md:h-[28rem] bg-white rounded-3xl overflow-hidden shadow-card cursor-zoom-in group"
+              className="relative h-80 md:h-[28rem] bg-[#161616] border border-white/10 overflow-hidden cursor-zoom-in group"
               onClick={() => setIsLightboxOpen(true)}
             >
               <img
@@ -182,8 +182,8 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 alt={product.name}
                 className="w-full h-full object-contain p-6"
               />
-              <div className="absolute top-4 right-4 p-2 bg-white/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                <ZoomIn size={18} className="text-gray-600" />
+              <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                <ZoomIn size={18} className="text-white" />
               </div>
               {!product.inStock && (
                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -198,8 +198,8 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   <button
                     key={img + index}
                     onClick={() => setSelectedImage(index)}
-                    className={`flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden bg-white border-2 transition-colors ${
-                      selectedImage === index ? 'border-fitness-primary' : 'border-transparent hover:border-gray-200'
+                    className={`flex-shrink-0 w-20 h-20 overflow-hidden bg-[#161616] border-2 transition-colors ${
+                      selectedImage === index ? 'border-fitness-primary' : 'border-white/10 hover:border-white/25'
                     }`}
                   >
                     <img src={img} alt={`${product.name} ${index + 1}`} className="w-full h-full object-contain p-2" />
@@ -214,16 +214,16 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
             {product.category && (
               <p className="text-sm font-semibold text-fitness-primary mb-2">{product.category.name}</p>
             )}
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{product.name}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">{product.name}</h1>
             <p className="text-2xl font-bold text-fitness-primary mb-5">
               KES {product.price.toLocaleString()}
             </p>
-            <p className="text-gray-700 leading-relaxed mb-6">{product.description}</p>
+            <p className="text-gray-400 leading-relaxed mb-6">{product.description}</p>
 
             {/* Color swatches */}
             {product.colors.length > 0 && (
               <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 mb-3">
+                <h3 className="text-sm font-semibold text-white mb-3">
                   Color{selectedColor ? `: ${selectedColor}` : ''}
                 </h3>
                 <div className="flex flex-wrap gap-3">
@@ -233,7 +233,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                       onClick={() => { setSelectedColor(color); setValidationError(''); setSelectedImage(0); }}
                       title={color}
                       className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
-                        selectedColor === color ? 'border-fitness-primary scale-110' : 'border-gray-200 hover:border-gray-300'
+                        selectedColor === color ? 'border-fitness-primary scale-110' : 'border-white/15 hover:border-white/30'
                       }`}
                     >
                       <span
@@ -253,7 +253,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
             {/* Size picker */}
             {product.sizes.length > 0 && (
               <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 mb-3">
+                <h3 className="text-sm font-semibold text-white mb-3">
                   Size{selectedSize ? `: ${selectedSize}` : ''}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -261,10 +261,10 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                     <button
                       key={size}
                       onClick={() => { setSelectedSize(size); setValidationError(''); }}
-                      className={`min-w-[3rem] px-4 py-2 rounded-xl text-sm font-medium border-2 transition-colors ${
+                      className={`min-w-[3rem] px-4 py-2 text-sm font-medium border-2 transition-colors ${
                         selectedSize === size
                           ? 'border-fitness-primary bg-fitness-primary/10 text-fitness-primary'
-                          : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                          : 'border-white/15 text-gray-400 hover:border-white/30'
                       }`}
                     >
                       {size}
@@ -276,18 +276,18 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
             {/* Quantity */}
             <div className="mb-6">
-              <h3 className="text-sm font-semibold text-gray-800 mb-3">Quantity</h3>
-              <div className="inline-flex items-center gap-4 bg-white rounded-xl p-2 shadow-card">
+              <h3 className="text-sm font-semibold text-white mb-3">Quantity</h3>
+              <div className="inline-flex items-center gap-4 bg-[#161616] border border-white/10 p-2">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="p-1 hover:text-fitness-primary transition-colors"
+                  className="p-1 text-gray-300 hover:text-fitness-primary transition-colors"
                 >
                   <Minus size={18} />
                 </button>
-                <span className="font-semibold w-6 text-center">{quantity}</span>
+                <span className="font-semibold w-6 text-center text-white">{quantity}</span>
                 <button
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="p-1 hover:text-fitness-primary transition-colors"
+                  className="p-1 text-gray-300 hover:text-fitness-primary transition-colors"
                 >
                   <Plus size={18} />
                 </button>
@@ -295,7 +295,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
             </div>
 
             {validationError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-sm text-red-600">
+              <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-sm text-red-300">
                 <AlertCircle size={16} />
                 {validationError}
               </div>
@@ -322,7 +322,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
               <button
                 onClick={() => handleAddToCart(true)}
                 disabled={!product.inStock}
-                className="flex-1 px-6 py-3 rounded-xl font-semibold border-2 border-fitness-primary text-fitness-primary hover:bg-fitness-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 font-bold uppercase tracking-wide text-sm border-2 border-fitness-primary text-fitness-primary hover:bg-fitness-primary/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Buy Now
               </button>
@@ -333,7 +333,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
         {/* Related products */}
         {product.related.length > 0 && (
           <div className="mt-16">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">You May Also Like</h2>
+            <h2 className="text-xl font-bold text-white mb-6">You May Also Like</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
               {product.related.map((related) => (
                 <Link
@@ -341,7 +341,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   href={`/shop/${related.slug}`}
                   className="card-fitness overflow-hidden group"
                 >
-                  <div className="relative h-40 bg-gray-100 overflow-hidden">
+                  <div className="relative h-40 bg-[#1F1F1F] overflow-hidden">
                     <img
                       src={related.images[0]}
                       alt={related.name}
@@ -349,7 +349,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="font-semibold text-gray-900 text-sm mb-1 truncate">{related.name}</h3>
+                    <h3 className="font-semibold text-white text-sm mb-1 truncate">{related.name}</h3>
                     <p className="text-fitness-primary font-bold text-sm">KES {related.price.toLocaleString()}</p>
                   </div>
                 </Link>

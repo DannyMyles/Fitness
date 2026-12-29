@@ -10,10 +10,12 @@ import {
 } from 'lucide-react';
 import { FaWhatsapp, FaTiktok } from "react-icons/fa6";
 import PageHero from '@/components/ui/PageHero';
+import { usePageBanner } from '@/app/lib/usePageBanner';
 
 const PHONE_REGEX = /^\+?[0-9\s-]{7,20}$/;
 
 export default function ContactClient() {
+  const banner = usePageBanner('contact');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -103,10 +105,11 @@ export default function ContactClient() {
     <div className="pt-0">
       {/* Hero Section */}
       <PageHero
-        badge="Get In Touch"
+        badge={banner.eyebrow || 'Get In Touch'}
         badgeIcon={MessageCircle}
-        title="Ready to Transform?"
-        subtitle="Contact me today and let's discuss how I can help you achieve your fitness goals."
+        title={banner.title || 'Ready to Transform?'}
+        subtitle={banner.subtitle || "Contact me today and let's discuss how I can help you achieve your fitness goals."}
+        imageUrl={banner.imageUrl}
       />
 
       {/* Contact Info Cards */}
@@ -114,17 +117,17 @@ export default function ContactClient() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactInfo.map((info, index) => (
-              <a 
+              <a
                 key={index}
                 href={info.link}
-                className="bg-white rounded-2xl p-6 shadow-fitness hover:shadow-fitness-lg transition-all duration-500 hover:-translate-y-2 group"
+                className="bg-[#0E0E0E] border border-white/10 p-6 hover:border-fitness-primary transition-colors duration-300 group"
               >
-                <div className={`w-14 h-14 bg-gradient-to-br ${info.color} rounded-xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}>
-                  <info.icon size={28} className="text-white" />
+                <div className="icon-box mb-4 transition-transform duration-500 group-hover:scale-110">
+                  <info.icon size={28} />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{info.title}</h3>
+                <h3 className="font-semibold text-white mb-2">{info.title}</h3>
                 {info.details.map((detail, i) => (
-                  <p key={i} className="text-gray-600 text-sm">{detail}</p>
+                  <p key={i} className="text-gray-400 text-sm">{detail}</p>
                 ))}
               </a>
             ))}
@@ -133,29 +136,28 @@ export default function ContactClient() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-20 bg-gradient-to-br from-fitness-light via-white to-fitness-primary/5">
+      <section className="py-20 section-tint">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="bg-white rounded-3xl p-8 shadow-card hover:shadow-fitness transition-all duration-500">
+            <div className="bg-[#0E0E0E] border border-white/10 p-8">
               <div className="mb-6">
-                <div className="inline-flex items-center gap-2 badge mb-3">
-                  <Send size={16} />
-                  <span>Send a Message</span>
+                <div className="badge mb-3">
+                  Send a Message
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                  Let's Start Your <span className="text-gradient-primary">Journey</span>
+                <h2 className="text-2xl md:text-3xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+                  Let's Start Your <span className="text-fitness-primary">Journey</span>
                 </h2>
-                <p className="text-gray-700 mt-2">Fill out the form below and I'll get back to you within 24 hours.</p>
+                <p className="text-gray-400 mt-2">Fill out the form below and I'll get back to you within 24 hours.</p>
               </div>
-              
+
               {submitted ? (
                 <div className="text-center py-12">
-                  <div className="w-20 h-20 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                  <div className="w-20 h-20 bg-fitness-primary flex items-center justify-center mx-auto mb-6 animate-scale-in">
                     <CheckCircle size={40} className="text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Message Sent!</h3>
-                  <p className="text-gray-600 mb-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+                  <p className="text-gray-400 mb-6">
                     Thank you for reaching out. I'll get back to you as soon as possible.
                   </p>
                   <button
@@ -168,14 +170,14 @@ export default function ContactClient() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   {error && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3">
-                      <AlertCircle size={20} className="text-red-500 flex-shrink-0" />
-                      <p className="text-sm text-red-600">{error}</p>
+                    <div className="p-4 bg-red-500/10 border border-red-500/30 flex items-center gap-3">
+                      <AlertCircle size={20} className="text-red-400 flex-shrink-0" />
+                      <p className="text-sm text-red-300">{error}</p>
                     </div>
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                      <label className="block text-sm font-medium text-gray-400 mb-2">Full Name *</label>
                       <input
                         type="text"
                         required
@@ -187,7 +189,7 @@ export default function ContactClient() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                      <label className="block text-sm font-medium text-gray-400 mb-2">Phone Number *</label>
                       <input
                         type="tel"
                         required
@@ -201,7 +203,7 @@ export default function ContactClient() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-2">Email Address *</label>
                     <input
                       type="email"
                       required
@@ -212,23 +214,23 @@ export default function ContactClient() {
                       placeholder="john@example.com"
                     />
                   </div>
-                  
+
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Service Interested In</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-2">Service Interested In</label>
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({...formData, service: e.target.value})}
                       className="form-input"
                     >
-                      <option value="">Select a service</option>
+                      <option value="" className="bg-[#161616]">Select a service</option>
                       {services.map((service) => (
-                        <option key={service} value={service}>{service}</option>
+                        <option key={service} value={service} className="bg-[#161616]">{service}</option>
                       ))}
                     </select>
                   </div>
-                  
+
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Your Message *</label>
+                    <label className="block text-sm font-medium text-gray-400 mb-2">Your Message *</label>
                     <textarea
                       required
                       maxLength={5000}
@@ -264,44 +266,38 @@ export default function ContactClient() {
             {/* Additional Info */}
             <div className="space-y-8">
               {/* Quick Contact Options */}
-              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-fitness-primary via-fitness-primary to-fitness-primary-dark p-8 shadow-fitness-lg ring-1 ring-white/10 text-white">
-                {/* Spotlight + texture layers */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(255,255,255,0.18),transparent_45%)]" />
+              <div className="relative overflow-hidden bg-fitness-primary p-8 text-white">
                 <div className="absolute inset-0 opacity-[0.15] bg-pattern-dots" />
 
-                {/* Decorative blurred orbs */}
-                <div className="absolute -top-16 -right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-                <div className="absolute -bottom-20 -left-10 w-56 h-56 bg-fitness-primary-dark/40 rounded-full blur-3xl" />
-
                 <div className="relative z-10">
-                  <h3 className="text-xl font-bold mb-1">Quick Contact Options</h3>
-                  <div className="w-10 h-1 bg-white/40 rounded-full mb-6" />
+                  <h3 className="text-xl font-display font-extrabold uppercase italic mb-1">Quick Contact Options</h3>
+                  <div className="w-10 h-1 bg-white/40 mb-6" />
                   <div className="space-y-4">
                     <a
                       href="https://wa.me/254701437959"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/20 hover:border-white/20 transition-all duration-300 hover:translate-x-2"
+                      className="flex items-center gap-4 p-4 bg-fitness-dark transition-colors duration-300 hover:bg-black"
                     >
-                      <div className="w-12 h-12 bg-[#25D366] text-white rounded-xl flex items-center justify-center shadow-fitness">
+                      <div className="w-12 h-12 bg-[#25D366] text-white flex items-center justify-center">
                         <FaWhatsapp size={24} />
                       </div>
                       <div>
                         <p className="font-semibold">WhatsApp</p>
-                        <p className="text-sm text-white/80">Get instant response</p>
+                        <p className="text-sm text-white/70">Get instant response</p>
                       </div>
                       <ArrowRight size={20} className="ml-auto" />
                     </a>
                     <Link
                       href="/events"
-                      className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/20 hover:border-white/20 transition-all duration-300 hover:translate-x-2"
+                      className="flex items-center gap-4 p-4 bg-fitness-dark transition-colors duration-300 hover:bg-black"
                     >
-                      <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shadow-fitness">
+                      <div className="w-12 h-12 bg-white/15 flex items-center justify-center">
                         <Calendar size={24} />
                       </div>
                       <div>
                         <p className="font-semibold">Book a Session</p>
-                        <p className="text-sm text-white/80">Schedule your first training</p>
+                        <p className="text-sm text-white/70">Schedule your first training</p>
                       </div>
                       <ArrowRight size={20} className="ml-auto" />
                     </Link>
@@ -310,23 +306,23 @@ export default function ContactClient() {
               </div>
 
               {/* Social Media */}
-              <div className="bg-white rounded-3xl p-8 shadow-card hover:shadow-fitness transition-all duration-500">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Follow Me</h3>
-                <p className="text-gray-600 mb-6">
+              <div className="bg-[#0E0E0E] border border-white/10 p-8">
+                <h3 className="text-xl font-bold text-white mb-2">Follow Me</h3>
+                <p className="text-gray-400 mb-6">
                   Stay updated with fitness tips, workout videos, and special offers.
                 </p>
                 <div className="flex gap-4">
                   {[
-                    { icon: FaTiktok, color: 'from-gray-800 to-black', href: 'https://www.tiktok.com/@marksila254?_r=1&_t=ZS-98iPIkCwmXc' },
-                    { icon: Instagram, color: 'from-pink-500 to-purple-600', href: 'https://www.instagram.com/marksila254?igsh=MXIwZHl6dWFqZWZibA%3D%3D&utm_source=qr' },
-                    { icon: Facebook, color: 'from-blue-600 to-blue-700', href: 'https://www.facebook.com/share/14icQAkqW4y/?mibextid=wwXIfr' },
+                    { icon: FaTiktok, bg: 'bg-black', href: 'https://www.tiktok.com/@marksila254?_r=1&_t=ZS-98iPIkCwmXc' },
+                    { icon: Instagram, bg: 'bg-[#9E1457]', href: 'https://www.instagram.com/marksila254?igsh=MXIwZHl6dWFqZWZibA%3D%3D&utm_source=qr' },
+                    { icon: Facebook, bg: 'bg-blue-700', href: 'https://www.facebook.com/share/14icQAkqW4y/?mibextid=wwXIfr' },
                   ].map((social, index) => (
                     <a
                       key={index}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-12 h-12 bg-gradient-to-br ${social.color} rounded-xl flex items-center justify-center text-white hover:shadow-fitness-lg transition-all duration-300 hover:-translate-y-1`}
+                      className={`w-12 h-12 ${social.bg} border border-white/10 flex items-center justify-center text-white transition-colors duration-300 hover:border-fitness-primary`}
                     >
                       <social.icon size={22} />
                     </a>
@@ -340,36 +336,37 @@ export default function ContactClient() {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#0E0E0E]">
         <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 badge mb-4">
-            <MapPin size={16} />
-            <span>Visit My Studio</span>
+          <div className="badge justify-center mb-4">
+            Visit My Studio
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Come See Me <span className="text-gradient-mixed">In Person</span>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white mb-4">
+            Come See Me <span className="text-fitness-primary">In Person</span>
           </h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
             Visit my fitness studio for a consultation or to learn more about my training programs.
           </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl h-80 flex items-center justify-center relative overflow-hidden group cursor-pointer"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-fitness-primary/5 to-fitness-primary-dark/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <div className="text-center relative z-10">
-              <div className="w-20 h-20 bg-gradient-to-br from-fitness-primary to-fitness-primary-dark rounded-full flex items-center justify-center mx-auto mb-4 shadow-fitness-lg transform transition-all duration-500 group-hover:scale-110">
-                <MapPin size={36} className="text-white" />
-              </div>
-              <p className="text-gray-600 mb-4">Nairobi, Kenya</p>
-              <span className="inline-flex items-center gap-2 text-fitness-primary font-medium">
-                Open in Google Maps
-                <ArrowRight size={18} />
-              </span>
-            </div>
-          </a>
+          <div className="bg-[#161616] border border-white/10 h-80 relative overflow-hidden">
+            <iframe
+              src="https://www.google.com/maps?q=Nairobi,Kenya&output=embed"
+              className="absolute inset-0 h-full w-full"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Marksila254 studio location in Nairobi, Kenya"
+            />
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 bg-fitness-primary px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-fitness-primary-dark"
+            >
+              Open in Google Maps
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
     </div>

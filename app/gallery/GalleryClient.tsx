@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Instagram, Facebook, Loader2, AlertCircle, Image as ImageIcon, RefreshCw, Play, Youtube } from 'lucide-react';
-import { FaTiktok } from 'react-icons/fa6';
+import { X, Loader2, AlertCircle, Image as ImageIcon, RefreshCw, Play, Youtube } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import EmptyState from '@/components/ui/EmptyState';
 import { galleryService, GalleryCategory, GalleryImage } from '@/app/api_services/galleryService';
 import { youtubeService, YoutubeVideo } from '@/app/api_services/youtubeService';
+import { usePageBanner } from '@/app/lib/usePageBanner';
 
 const VIDEOS_PAGE_SIZE = 9;
 
 export default function GalleryClient() {
+  const banner = usePageBanner('gallery');
   const [activeTab, setActiveTab] = useState<'photos' | 'videos'>('photos');
 
   const [categories, setCategories] = useState<GalleryCategory[]>([]);
@@ -65,17 +66,19 @@ export default function GalleryClient() {
     <div className="pt-0">
       {/* Hero Section */}
       <PageHero
-        title="Photo & Video Gallery"
-        subtitle="Explore moments from training sessions, client transformations, fitness events, and more."
+        badge={banner.eyebrow}
+        title={banner.title || 'Photo & Video Gallery'}
+        subtitle={banner.subtitle || 'Explore moments from training sessions, client transformations, fitness events, and more.'}
+        imageUrl={banner.imageUrl}
       />
 
       {/* Photos / Videos toggle */}
-      <div className="pt-16 flex justify-center">
-        <div className="inline-flex bg-gray-100 rounded-full p-1.5">
+      <div className="pt-16 flex justify-center bg-[#0E0E0E]">
+        <div className="inline-flex border border-white/10">
           <button
             onClick={() => setActiveTab('photos')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full font-medium transition-all ${
-              activeTab === 'photos' ? 'bg-white text-fitness-primary shadow-sm' : 'text-gray-600 hover:text-fitness-primary'
+            className={`flex items-center gap-2 px-6 py-2.5 font-bold uppercase tracking-wide text-sm transition-colors ${
+              activeTab === 'photos' ? 'bg-fitness-primary text-white' : 'text-gray-400 hover:text-white'
             }`}
           >
             <ImageIcon size={18} />
@@ -83,8 +86,8 @@ export default function GalleryClient() {
           </button>
           <button
             onClick={() => setActiveTab('videos')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full font-medium transition-all ${
-              activeTab === 'videos' ? 'bg-white text-fitness-primary shadow-sm' : 'text-gray-600 hover:text-fitness-primary'
+            className={`flex items-center gap-2 px-6 py-2.5 font-bold uppercase tracking-wide text-sm transition-colors ${
+              activeTab === 'videos' ? 'bg-fitness-primary text-white' : 'text-gray-400 hover:text-white'
             }`}
           >
             <Youtube size={18} />
@@ -96,11 +99,11 @@ export default function GalleryClient() {
       {activeTab === 'photos' ? (
       <>
       {/* Gallery Grid */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
           {isLoading ? (
             <div className="flex justify-center py-20">
-              <Loader2 size={32} className="animate-spin text-gray-300" />
+              <Loader2 size={32} className="animate-spin text-gray-600" />
             </div>
           ) : error ? (
             <EmptyState
@@ -118,13 +121,13 @@ export default function GalleryClient() {
           ) : (
             <>
               {/* Category Filter */}
-              <div className="flex flex-wrap justify-center gap-4 mb-12">
+              <div className="flex flex-wrap justify-center gap-3 mb-12">
                 <button
                   onClick={() => setActiveCategory('all')}
-                  className={`px-6 py-2 rounded-full font-medium transition-all ${
+                  className={`px-5 py-2 text-sm font-bold uppercase tracking-wide border transition-colors ${
                     activeCategory === 'all'
-                      ? 'bg-fitness-primary text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-fitness-primary/10 hover:text-fitness-primary'
+                      ? 'bg-fitness-primary border-fitness-primary text-white'
+                      : 'border-white/15 text-gray-400 hover:border-fitness-primary hover:text-white'
                   }`}
                 >
                   All
@@ -133,10 +136,10 @@ export default function GalleryClient() {
                   <button
                     key={category.id}
                     onClick={() => setActiveCategory(category.id)}
-                    className={`px-6 py-2 rounded-full font-medium transition-all ${
+                    className={`px-5 py-2 text-sm font-bold uppercase tracking-wide border transition-colors ${
                       activeCategory === category.id
-                        ? 'bg-fitness-primary text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-fitness-primary/10 hover:text-fitness-primary'
+                        ? 'bg-fitness-primary border-fitness-primary text-white'
+                        : 'border-white/15 text-gray-400 hover:border-fitness-primary hover:text-white'
                     }`}
                   >
                     {category.name}
@@ -183,11 +186,11 @@ export default function GalleryClient() {
       ) : (
       <>
       {/* Videos Grid */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#0E0E0E]">
         <div className="container mx-auto px-4">
           {videosLoading ? (
             <div className="flex justify-center py-20">
-              <Loader2 size={32} className="animate-spin text-gray-300" />
+              <Loader2 size={32} className="animate-spin text-gray-600" />
             </div>
           ) : videosError ? (
             <EmptyState
@@ -234,7 +237,7 @@ export default function GalleryClient() {
                 <div className="flex justify-center mt-10">
                   <button
                     onClick={() => setVisibleVideoCount((n) => n + VIDEOS_PAGE_SIZE)}
-                    className="px-8 py-3 rounded-full font-medium bg-gray-100 text-gray-700 hover:bg-fitness-primary/10 hover:text-fitness-primary transition-all"
+                    className="btn-secondary"
                   >
                     Load More Videos
                   </button>
@@ -246,44 +249,6 @@ export default function GalleryClient() {
       </section>
       </>
       )}
-
-      {/* Social Media Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-            Follow My Journey
-          </h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Stay updated with daily fitness tips, workout videos, and client transformations on social media.
-          </p>
-          <div className="flex justify-center gap-6">
-            <a
-              href="https://www.tiktok.com/@marksila254?_r=1&_t=ZS-98iPIkCwmXc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-gradient-to-br from-gray-800 to-black text-white rounded-xl hover:shadow-fitness-lg transition-all hover:-translate-y-1"
-            >
-              <FaTiktok size={28} />
-            </a>
-            <a
-              href="https://www.instagram.com/marksila254?igsh=MXIwZHl6dWFqZWZibA%3D%3D&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-gradient-to-br from-[#BE2D6B] to-[#771440] text-white rounded-xl hover:shadow-fitness-lg transition-all hover:-translate-y-1"
-            >
-              <Instagram size={28} />
-            </a>
-            <a
-              href="https://www.facebook.com/share/14icQAkqW4y/?mibextid=wwXIfr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-xl hover:shadow-fitness-lg transition-all hover:-translate-y-1"
-            >
-              <Facebook size={28} />
-            </a>
-          </div>
-        </div>
-      </section>
 
       {/* Lightbox Modal */}
       {selectedImage && (

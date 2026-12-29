@@ -20,6 +20,7 @@ import toast from 'react-hot-toast'
 import { CreateTrainingRequest, trainingService } from '@/app/api_services/trainingService'
 import { useDocumentTitle } from '@/app/lib/useDocumentTitle'
 import PriceInput from '@/components/ui/PriceInput'
+import ServicePackagesEditor from '@/components/admin/ServicePackagesEditor'
 
 const iconOptions = ['Dumbbell', 'Heart', 'Zap', 'Clock', 'Users', 'Award', 'Star', 'CheckCircle']
 const colorOptions = [
@@ -54,6 +55,7 @@ export default function EditServicePage() {
     popular: false,
     order: 0,
     published: true,
+    packages: [],
   })
 
   useEffect(() => {
@@ -76,6 +78,7 @@ export default function EditServicePage() {
         popular: training.popular,
         order: training.order ?? 0,
         published: training.published !== false,
+        packages: training.packages?.length ? training.packages : [],
       })
       if (training.image) setImagePreview(training.image)
     } catch (err: any) {
@@ -140,6 +143,9 @@ export default function EditServicePage() {
       const payload: CreateTrainingRequest = {
         ...formData,
         features: formData.features.map((f) => f.trim()).filter(Boolean),
+        packages: (formData.packages ?? [])
+          .filter((p) => p.name.trim())
+          .map((p) => ({ ...p, features: p.features.map((f) => f.trim()).filter(Boolean) })),
       }
       await trainingService.updateTraining(trainingId, payload)
       toast.success('Service updated successfully!')
@@ -356,6 +362,11 @@ export default function EditServicePage() {
             />
             <p className="mt-2 text-xs text-gray-500">Upload a new file (max 5MB) or paste an image path/URL to replace the current image</p>
           </div>
+
+          <ServicePackagesEditor
+            packages={formData.packages ?? []}
+            onChange={(packages) => setFormData({ ...formData, packages })}
+          />
         </div>
 
         {/* Sidebar */}
