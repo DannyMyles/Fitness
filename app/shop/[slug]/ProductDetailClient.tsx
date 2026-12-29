@@ -145,7 +145,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
     return (
       <div className="container mx-auto px-4 py-32 text-center">
         <AlertCircle size={40} className="mx-auto text-gray-300 mb-4" />
-        <p className="text-gray-600 mb-6">{error || 'Product not found.'}</p>
+        <p className="text-gray-400 mb-6">{error || 'Product not found.'}</p>
         <Link href="/shop" className="btn-fitness inline-flex items-center gap-2">
           <ArrowLeft size={18} />
           Back to Shop
@@ -187,7 +187,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
   const addLabel = justAdded ? 'Added to Cart' : 'Add to Cart';
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#0E0E0E]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
 
       {isLightboxOpen && (
@@ -257,7 +257,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
       )}
 
       <div className="container mx-auto px-4 pb-28 pt-4 lg:pb-16">
-        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 overflow-hidden text-xs text-gray-500 sm:text-sm">
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 overflow-hidden text-xs text-gray-400 sm:text-sm">
           <Link href="/shop" className="shrink-0 hover:text-fitness-primary hover:underline">Shop</Link>
           {product.category && (
             <>
@@ -266,7 +266,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
             </>
           )}
           <ChevronRight size={14} className="shrink-0" />
-          <span className="truncate text-gray-800">{product.name}</span>
+          <span className="truncate text-gray-100">{product.name}</span>
         </nav>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -285,7 +285,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                         onClick={() => setImageIndex(index)}
                         className={clsx(
                           'aspect-square overflow-hidden rounded-lg border-2 bg-gray-50 transition-colors',
-                          index === imageIndex ? 'border-fitness-primary' : 'border-gray-200 hover:border-gray-400'
+                          index === imageIndex ? 'border-fitness-primary' : 'border-white/10 hover:border-gray-400'
                         )}
                       >
                         <img src={optimizedSrc(img, 384)} alt="" className="h-full w-full object-contain mix-blend-multiply" />
@@ -347,7 +347,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   ))}
                 </div>
               )}
-              <p className="mt-2 hidden text-center text-xs text-gray-500 md:block">Roll over image to zoom in · click to open full view</p>
+              <p className="mt-2 hidden text-center text-xs text-gray-400 md:block">Roll over image to zoom in · click to open full view</p>
             </div>
           </section>
 
@@ -356,20 +356,20 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
             <Link href="/shop" className="text-sm font-medium text-fitness-primary hover:underline">
               Visit the {site.name} store
             </Link>
-            <h1 className="mt-1 text-2xl font-semibold leading-tight text-gray-900 md:text-3xl">{product.name}</h1>
-            {product.category && <p className="mt-1.5 text-sm text-gray-500">{product.category.name}</p>}
+            <h1 className="mt-1 text-2xl font-semibold leading-tight text-white md:text-3xl">{product.name}</h1>
+            {product.category && <p className="mt-1.5 text-sm text-gray-400">{product.category.name}</p>}
 
-            <div className="my-4 border-t border-gray-200" />
+            <div className="my-4 border-t border-white/10" />
 
-            <Price amount={product.price} size="lg" />
-            <p className="mt-2 text-sm text-gray-600">No upfront payment — pay once your order is confirmed.</p>
+            <Price amount={product.price} size="lg" className="!text-white" />
+            <p className="mt-2 text-sm text-gray-400">No upfront payment — pay once your order is confirmed.</p>
 
-            <div className="my-4 border-t border-gray-200" />
+            <div className="my-4 border-t border-white/10" />
 
             {product.colors.length > 0 && (
               <div className="mb-6">
-                <p className="mb-2.5 text-sm text-gray-700">
-                  Colour: <span className="font-semibold text-gray-900">{previewColor ?? selectedColor}</span>
+                <p className="mb-2.5 text-sm text-gray-300">
+                  Colour: <span className="font-semibold text-white">{previewColor ?? selectedColor}</span>
                 </p>
                 <div className="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Colour" onMouseLeave={() => setPreviewColor(undefined)}>
                   {product.colors.map((color) => {
@@ -386,14 +386,14 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                         onBlur={() => setPreviewColor(undefined)}
                         onClick={() => chooseColor(color)}
                         className={clsx(
-                          'w-21 overflow-hidden rounded-xl border-2 bg-white text-left transition-all',
-                          active ? 'border-fitness-primary shadow-[0_0_0_3px_rgba(255,107,53,0.15)]' : 'border-gray-200 hover:border-gray-400'
+                          'w-21 overflow-hidden rounded-xl border-2 bg-surface text-left transition-all',
+                          active ? 'border-fitness-primary shadow-[0_0_0_3px_rgba(255,107,53,0.15)]' : 'border-white/10 hover:border-gray-400'
                         )}
                       >
                         <span className="block aspect-square bg-gray-50">
                           {preview && <img src={optimizedSrc(preview, 384)} alt="" className="h-full w-full object-contain mix-blend-multiply" />}
                         </span>
-                        <span className="flex items-center justify-between gap-1 border-t border-gray-100 px-2 py-1.5 text-xs font-medium text-gray-800">
+                        <span className="flex items-center justify-between gap-1 border-t border-white/10 px-2 py-1.5 text-xs font-medium text-gray-100">
                           {color}
                           {active && <Check size={13} className="text-fitness-primary" />}
                         </span>
@@ -406,8 +406,8 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
 
             {product.sizes.length > 0 && (
               <div ref={sizeSectionRef} className="mb-6">
-                <p className="mb-2.5 text-sm text-gray-700">
-                  Size: <span className="font-semibold text-gray-900">{selectedSize ?? 'Select a size'}</span>
+                <p className="mb-2.5 text-sm text-gray-300">
+                  Size: <span className="font-semibold text-white">{selectedSize ?? 'Select a size'}</span>
                 </p>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                   {product.sizes.map((size) => (
@@ -421,7 +421,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                         'h-10 min-w-13 rounded-lg border-2 px-3 text-sm font-medium transition-colors',
                         selectedSize === size
                           ? 'border-fitness-primary bg-fitness-primary/10 text-fitness-primary'
-                          : 'border-gray-200 text-gray-700 hover:border-gray-400',
+                          : 'border-white/20 text-gray-300 hover:border-gray-400',
                         validationError && !selectedSize && 'border-red-300'
                       )}
                     >
@@ -432,38 +432,38 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
               </div>
             )}
 
-            <div className="my-4 border-t border-gray-200" />
+            <div className="my-4 border-t border-white/10" />
 
-            <h2 className="mb-2 text-base font-semibold text-gray-900">About this item</h2>
-            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-700">
+            <h2 className="mb-2 text-base font-semibold text-white">About this item</h2>
+            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-300">
               {highlights.map((line) => <li key={line}>{line}</li>)}
             </ul>
           </section>
 
           {/* Buy box */}
           <aside className="lg:col-span-5 lg:col-start-8 xl:col-span-3 xl:col-start-10 xl:row-start-1">
-            <div className="rounded-2xl border border-gray-200 p-5 lg:sticky lg:top-24">
-              <Price amount={product.price * quantity} size="md" />
+            <div className="rounded-2xl border border-white/10 bg-surface p-5 lg:sticky lg:top-24">
+              <Price amount={product.price * quantity} size="md" className="!text-white" />
               {quantity > 1 && (
-                <p className="mt-1 text-xs text-gray-500">{quantity} × KES {product.price.toLocaleString()}</p>
+                <p className="mt-1 text-xs text-gray-400">{quantity} × KES {product.price.toLocaleString()}</p>
               )}
-              <p className={clsx('mt-3 text-base font-semibold', product.inStock ? 'text-fitness-accent' : 'text-red-600')}>
+              <p className={clsx('mt-3 text-base font-semibold', product.inStock ? 'text-fitness-accent' : 'text-red-400')}>
                 {product.inStock ? 'In Stock' : 'Currently unavailable'}
               </p>
 
               {(selectedColor || selectedSize) && (
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="mt-1 text-sm text-gray-400">
                   {[selectedColor, selectedSize && `Size ${selectedSize}`].filter(Boolean).join(' · ')}
                 </p>
               )}
 
-              <label className="mt-4 flex items-center gap-2 text-sm text-gray-700">
+              <label className="mt-4 flex items-center gap-2 text-sm text-gray-300">
                 Quantity:
                 <select
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
                   disabled={!product.inStock}
-                  className="rounded-lg border border-gray-300 bg-gray-50 py-1.5 pl-3 pr-8 text-sm focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
+                  className="rounded-lg border border-white/20 bg-surface py-1.5 text-white [color-scheme:dark] pl-3 pr-8 text-sm focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
                 >
                   {Array.from({ length: MAX_QUANTITY }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -472,7 +472,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
               </label>
 
               {validationError && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
                   <AlertCircle size={16} className="shrink-0" />
                   {validationError}
                 </div>
@@ -492,14 +492,14 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   type="button"
                   onClick={() => handleAddToCart(true)}
                   disabled={!product.inStock}
-                  className="flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 rounded-full border-2 border-white px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Zap size={18} />
                   Buy Now
                 </button>
               </div>
 
-              <ul className="mt-5 space-y-3 border-t border-gray-100 pt-4 text-sm text-gray-600">
+              <ul className="mt-5 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-400">
                 <li className="flex gap-2.5"><MessageCircle size={18} className="shrink-0 text-fitness-accent" />Order confirmed with you on WhatsApp</li>
                 <li className="flex gap-2.5"><Wallet size={18} className="shrink-0 text-fitness-accent" />No upfront payment — pay once confirmed</li>
                 <li className="flex gap-2.5"><ShieldCheck size={18} className="shrink-0 text-fitness-accent" />Quality guaranteed</li>
@@ -508,21 +508,21 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
           </aside>
         </div>
 
-        <section className="mt-14 border-t border-gray-200 pt-8">
-          <h2 className="mb-4 text-xl font-semibold text-gray-900">Product details</h2>
-          <dl className="max-w-2xl divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 text-sm">
+        <section className="mt-14 border-t border-white/10 pt-8">
+          <h2 className="mb-4 text-xl font-semibold text-white">Product details</h2>
+          <dl className="max-w-2xl divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 text-sm">
             {details.map(([label, value]) => (
               <div key={label} className="grid grid-cols-3 gap-4 px-4 py-3">
-                <dt className="font-semibold text-gray-700">{label}</dt>
-                <dd className="col-span-2 text-gray-800">{value}</dd>
+                <dt className="font-semibold text-gray-300">{label}</dt>
+                <dd className="col-span-2 text-gray-100">{value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
         {product.related.length > 0 && (
-          <section className="mt-14 border-t border-gray-200 pt-8">
-            <h2 className="mb-5 text-xl font-semibold text-gray-900">You may also like</h2>
+          <section className="mt-14 border-t border-white/10 pt-8">
+            <h2 className="mb-5 text-xl font-semibold text-white">You may also like</h2>
             <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
               {product.related.map((related) => (
                 <ProductCard key={related.id} product={related} />
@@ -533,10 +533,10 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
       </div>
 
       {/* Mobile buy bar; right padding leaves room for the WhatsApp button */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-gray-200 bg-white/95 py-3 pl-4 pr-22 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-white/10 bg-[#0E0E0E]/95 py-3 pl-4 pr-22 backdrop-blur lg:hidden">
         <div className="min-w-0 flex-1">
-          <Price amount={product.price} size="sm" />
-          <p className="truncate text-xs text-gray-500">
+          <Price amount={product.price} size="sm" className="!text-white" />
+          <p className="truncate text-xs text-gray-400">
             {[selectedColor, selectedSize ? `Size ${selectedSize}` : product.sizes.length > 0 && 'Choose a size'].filter(Boolean).join(' · ')}
           </p>
         </div>

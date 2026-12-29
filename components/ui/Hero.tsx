@@ -58,7 +58,7 @@ const Hero = () => {
   const isPrimaryExternal = primaryHref === defaultWhatsappHref || /^https?:\/\//.test(primaryHref);
 
   return (
-    <section className="relative h-[720px] w-full overflow-hidden md:h-screen md:min-h-[760px]">
+    <section className="relative flex min-h-[720px] w-full items-center overflow-hidden md:h-screen md:min-h-[760px]">
       {slides.map((s, i) => (
         <img
           key={i}
@@ -72,7 +72,7 @@ const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 
-      <div className="relative z-10 flex h-full items-center pt-20 pb-12 md:pt-0 md:pb-0">
+      <div className="relative z-10 w-full pt-32 pb-14 md:pt-0 md:pb-0">
         <div className="container-fitness">
           <div className="max-w-3xl">
             <div className="enter-up badge !text-fitness-primary-light">

@@ -74,9 +74,9 @@ export default function CorporateClient() {
       />
 
       <section className="container mx-auto px-4 pt-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-3xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
-          <p className="text-gray-700">
-            <span className="font-semibold text-gray-900">Planning for a group?</span> Choose a package below or ask for a fully custom programme.
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between card-fitness p-5">
+          <p className="text-gray-300">
+            <span className="font-semibold text-white">Planning for a group?</span> Choose a package below or ask for a fully custom programme.
           </p>
           <a href="#quote" className="btn-primary inline-flex shrink-0 items-center justify-center gap-2">
             Request a quote <ArrowRight size={18} />
@@ -87,17 +87,17 @@ export default function CorporateClient() {
       {banners.length > 0 && (
         <section className="container mx-auto grid gap-4 px-4 pt-6 md:grid-cols-2">
           {banners.slice(0, 2).map((b) => (
-            <div key={b.id} className="relative overflow-hidden rounded-3xl bg-ink p-7 text-white">
+            <div key={b.id} className="relative overflow-hidden border border-white/10 bg-ink p-7 text-white">
               {b.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={optimizedSrc(b.image, 1200)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
               )}
               <div className="relative">
-                {b.badge && <span className="mb-2 inline-block rounded-full bg-fitness-primary px-3 py-1 text-xs font-bold uppercase">{b.badge}</span>}
+                {b.badge && <span className="mb-2 inline-block bg-fitness-primary px-3 py-1 text-xs font-bold uppercase">{b.badge}</span>}
                 <h2 className="text-2xl font-bold">{b.title}</h2>
                 {b.subtitle && <p className="mt-1 text-white/80">{b.subtitle}</p>}
                 {b.ctaLabel && b.ctaUrl && (
-                  <Link href={b.ctaUrl} className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-ink">
+                  <Link href={b.ctaUrl} className="btn-primary mt-4 inline-flex items-center gap-2">
                     {b.ctaLabel} <ArrowRight size={16} />
                   </Link>
                 )}
@@ -110,8 +110,10 @@ export default function CorporateClient() {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-8 text-center">
-            <p className="eyebrow mb-3 justify-center text-fitness-primary">Packages</p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">What we offer teams</h2>
+            <div className="badge justify-center mb-4">Packages</div>
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+              What we offer <span className="text-fitness-primary">teams</span>
+            </h2>
           </div>
 
           {categories.length > 2 && (
@@ -122,7 +124,7 @@ export default function CorporateClient() {
                   role="tab"
                   aria-selected={category === c}
                   onClick={() => setCategory(c)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${category === c ? 'bg-fitness-primary text-white' : 'bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-fitness-primary'}`}
+                  className={`whitespace-nowrap px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-colors ${category === c ? 'bg-fitness-primary text-white' : 'bg-surface text-gray-300 ring-1 ring-white/10 hover:text-white hover:ring-fitness-primary'}`}
                 >
                   {c}
                 </button>
@@ -133,12 +135,12 @@ export default function CorporateClient() {
           {loading ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="overflow-hidden rounded-3xl bg-white ring-1 ring-gray-100">
-                  <div className="h-48 animate-pulse bg-gray-200" />
+                <div key={i} className="card-fitness overflow-hidden">
+                  <div className="h-48 animate-pulse bg-white/5" />
                   <div className="space-y-3 p-6">
-                    <div className="h-5 w-2/3 animate-pulse rounded bg-gray-200" />
-                    <div className="h-4 w-full animate-pulse rounded bg-gray-100" />
-                    <div className="h-10 animate-pulse rounded-xl bg-gray-100" />
+                    <div className="h-5 w-2/3 animate-pulse bg-white/10" />
+                    <div className="h-4 w-full animate-pulse bg-white/5" />
+                    <div className="h-10 animate-pulse bg-white/5" />
                   </div>
                 </div>
               ))}
@@ -157,18 +159,23 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20">
+      <section className="section-tint py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <h2 className="mb-12 text-center font-display text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">How corporate bookings work</h2>
+          <div className="mb-12 text-center">
+            <div className="badge justify-center mb-4">How it works</div>
+            <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+              How corporate <span className="text-fitness-primary">bookings work</span>
+            </h2>
+          </div>
           <ol className="grid gap-6 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="reveal rounded-3xl bg-fitness-light p-7">
+              <li key={title} className="reveal border border-white/10 bg-[#0E0E0E] p-7">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fitness-primary text-white"><Icon size={22} /></span>
+                  <span className="flex h-12 w-12 items-center justify-center bg-fitness-primary text-white"><Icon size={22} /></span>
                   <span className="text-sm font-bold text-fitness-primary">Step {i + 1}</span>
                 </div>
-                <h3 className="mb-1 text-lg font-bold text-gray-900">{title}</h3>
-                <p className="text-gray-600">{text}</p>
+                <h3 className="mb-1 text-lg font-bold text-white">{title}</h3>
+                <p className="text-gray-400">{text}</p>
               </li>
             ))}
           </ol>
@@ -178,17 +185,19 @@ export default function CorporateClient() {
       <QuoteForm services={services} />
 
       {faqs.length > 0 && (
-        <section className="bg-white py-16 md:py-20">
+        <section className="section-tint py-16 md:py-20">
           <div className="container mx-auto max-w-3xl px-4">
-            <h2 className="mb-8 text-center font-display text-3xl font-bold tracking-tight text-gray-900">Corporate FAQs</h2>
-            <div className="divide-y divide-gray-100 overflow-hidden rounded-3xl ring-1 ring-gray-100">
+            <h2 className="mb-8 text-center text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+              Corporate <span className="text-fitness-primary">FAQs</span>
+            </h2>
+            <div className="divide-y divide-white/10 overflow-hidden border border-white/10">
               {faqs.map((f) => (
-                <details key={f.id} className="group bg-white p-5 open:bg-fitness-primary/5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <details key={f.id} className="group bg-[#0E0E0E] p-5 open:bg-fitness-primary/5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white [&::-webkit-details-marker]:hidden">
                     {f.question}
                     <ChevronDown size={18} className="shrink-0 text-fitness-primary transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="mt-3 whitespace-pre-line text-gray-600">{f.answer}</p>
+                  <p className="mt-3 whitespace-pre-line text-gray-400">{f.answer}</p>
                 </details>
               ))}
             </div>
@@ -208,26 +217,26 @@ function CorporateCard({ service: s, onBook }: { service: Training; onBook: (pac
     s.location && { icon: MapPin, text: s.location },
   ].filter(Boolean) as { icon: typeof Clock; text: string }[];
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-fitness-lg">
-      <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+    <article className="card-fitness group flex flex-col overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white/5">
         {s.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={optimizedSrc(s.image, 828)} alt={s.title} loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105" />
         )}
-        {s.category && <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-gray-800">{s.category}</span>}
-        {s.popular && <span className="absolute right-4 top-4 rounded-full bg-fitness-primary px-3 py-1 text-xs font-bold text-white">Popular</span>}
+        {s.category && <span className="absolute left-4 top-4 bg-black/70 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">{s.category}</span>}
+        {s.popular && <span className="absolute right-4 top-4 bg-fitness-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Popular</span>}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="mb-2 text-xl font-bold text-gray-900">{s.title}</h3>
-        <p className="mb-4 text-gray-600">{s.description}</p>
+        <h3 className="mb-2 text-xl font-bold text-white">{s.title}</h3>
+        <p className="mb-4 text-gray-400">{s.description}</p>
         {meta.length > 0 && (
-          <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600">
+          <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-400">
             {meta.map(({ icon: Icon, text }) => (
               <li key={text} className="inline-flex items-center gap-1.5"><Icon size={14} className="text-fitness-primary" /> {text}</li>
             ))}
           </ul>
         )}
-        <ul className="mb-5 space-y-1.5 text-sm text-gray-700">
+        <ul className="mb-5 space-y-1.5 text-sm text-gray-300">
           {s.features.slice(0, 4).map((f) => (
             <li key={f} className="flex items-start gap-2"><CheckCircle size={16} className="mt-0.5 shrink-0 text-fitness-accent" /> {f}</li>
           ))}
@@ -240,25 +249,25 @@ function CorporateCard({ service: s, onBook }: { service: Training; onBook: (pac
                 type="button"
                 onClick={() => onBook(p.id)}
                 disabled={!s.available}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm ring-1 transition-colors disabled:cursor-not-allowed ${p.popular ? 'bg-fitness-primary/5 ring-fitness-primary/40' : 'ring-gray-200 hover:ring-fitness-primary/50'}`}
+                className={`flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-sm ring-1 transition-colors disabled:cursor-not-allowed ${p.popular ? 'bg-fitness-primary/10 ring-fitness-primary/50' : 'ring-white/10 hover:ring-fitness-primary/50'}`}
               >
                 <span>
-                  <span className="block font-semibold text-gray-900">{p.name}</span>
-                  {p.description && <span className="block text-xs text-gray-500">{p.description}</span>}
+                  <span className="block font-semibold text-white">{p.name}</span>
+                  {p.description && <span className="block text-xs text-gray-400">{p.description}</span>}
                 </span>
                 <span className="shrink-0 text-xs font-bold text-fitness-primary">{priceLabelFor(p)}</span>
               </button>
             ))}
           </div>
         )}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
-          <span className="text-sm font-bold text-gray-900">{priceLabelFor(s)}</span>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <span className="text-sm font-bold text-white">{priceLabelFor(s)}</span>
           {s.available ? (
-            <button type="button" onClick={() => onBook()} className="inline-flex items-center gap-1.5 rounded-full bg-fitness-primary px-4 py-2 text-sm font-semibold text-white hover:bg-fitness-primary-dark">
+            <button type="button" onClick={() => onBook()} className="inline-flex items-center gap-1.5 bg-fitness-primary px-4 py-2 text-sm font-bold uppercase tracking-wide text-white hover:bg-fitness-primary-dark">
               <Building2 size={16} /> Get a quote
             </button>
           ) : (
-            <span className="rounded-full bg-gray-100 px-4 py-2 text-xs font-semibold text-gray-500">Currently unavailable</span>
+            <span className="bg-white/5 px-4 py-2 text-xs font-semibold text-gray-400">Currently unavailable</span>
           )}
         </div>
       </div>
@@ -277,7 +286,7 @@ function QuoteForm({ services }: { services: Training[] }) {
   const requestId = useRef(newRequestId());
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const today = new Date().toISOString().slice(0, 10);
-  const input = 'block w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/20';
+  const input = 'form-input block text-sm [color-scheme:dark]';
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -324,27 +333,29 @@ function QuoteForm({ services }: { services: Training[] }) {
     <section id="quote" className="scroll-mt-24 py-16 md:py-20">
       <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <p className="eyebrow mb-3 text-fitness-primary">Tailored quote</p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">Let’s plan something great for your team</h2>
-          <p className="mt-4 text-gray-600">
+          <div className="badge mb-4">Tailored quote</div>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+            Let’s plan something great for <span className="text-fitness-primary">your team</span>
+          </h2>
+          <p className="mt-4 text-gray-400">
             Large group, several sites or a mix of activities? Share the basics and we’ll come back with a proposal — usually within one working day.
           </p>
-          <ul className="mt-6 space-y-3 text-gray-700">
+          <ul className="mt-6 space-y-3 text-gray-300">
             {['Programmes for any fitness level', 'At your office, our gym or outdoors', 'Clear quote before anything is booked'].map((t) => (
               <li key={t} className="flex items-center gap-2"><CheckCircle size={18} className="text-fitness-accent" /> {t}</li>
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-100 sm:p-8 lg:col-span-3">
+        <div className="card-fitness p-6 sm:p-8 lg:col-span-3">
           {done ? (
             <div className="py-6 text-center" role="status">
               <CheckCircle size={52} className="mx-auto mb-4 text-green-500" />
-              <h3 className="text-2xl font-bold text-gray-900">Quote request received</h3>
-              <p className="mt-2 text-gray-600">
-                Reference <span className="font-mono font-semibold text-gray-900">{done.enquiry.reference}</span>. We’ve emailed you a copy and will be in touch shortly.
+              <h3 className="text-2xl font-bold text-white">Quote request received</h3>
+              <p className="mt-2 text-gray-400">
+                Reference <span className="font-mono font-semibold text-white">{done.enquiry.reference}</span>. We’ve emailed you a copy and will be in touch shortly.
               </p>
               {done.whatsapp && (
-                <a href={done.whatsapp.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white hover:bg-[#1ebe5b]">
+                <a href={done.whatsapp.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 bg-[#25D366] px-6 py-3 font-semibold text-white hover:bg-[#1ebe5b]">
                   <MessageCircle size={18} /> Continue on WhatsApp
                 </a>
               )}
@@ -385,7 +396,7 @@ function QuoteForm({ services }: { services: Training[] }) {
                 <textarea rows={4} value={form.message} onChange={set('message')} maxLength={2000} className={input} placeholder="What would success look like? Any fitness, accessibility or dietary needs?" aria-invalid={!!errors.message} />
               </Q>
               {error && (
-                <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">
+                <p role="alert" className="flex items-start gap-2 border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300 sm:col-span-2">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" /> {error}
                 </p>
               )}
@@ -407,11 +418,11 @@ function QuoteForm({ services }: { services: Training[] }) {
 function Q({ label, hint, error, className, children }: { label: string; hint?: string; error?: string; className?: string; children: React.ReactNode }) {
   return (
     <label className={`block ${className ?? ''}`}>
-      <span className="mb-1.5 block text-sm font-medium text-gray-700">
-        {label} {hint && <span className="font-normal text-gray-400">({hint})</span>}
+      <span className="mb-1.5 block text-sm font-medium text-gray-300">
+        {label} {hint && <span className="font-normal text-gray-500">({hint})</span>}
       </span>
       {children}
-      {error && <span className="mt-1 block text-xs font-medium text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs font-medium text-red-400">{error}</span>}
     </label>
   );
 }

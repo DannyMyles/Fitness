@@ -132,18 +132,18 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
   }
 
   const notice = site.settings.booking?.whatsappNotice || 'Opening WhatsApp does not confirm your booking — we will reply to confirm.'
-  const input = 'block w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/20'
+  const input = 'form-input block !py-2.5 text-sm [color-scheme:dark]'
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={onClose} role="dialog" aria-modal="true" aria-labelledby="sb-title">
-      <div className="flex max-h-[94vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl" onMouseDown={(e) => e.stopPropagation()}>
+      <div className="flex max-h-[94vh] w-full max-w-lg flex-col overflow-hidden border border-white/10 bg-surface shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
         <div className="relative h-28 shrink-0 bg-fitness-dark">
           {service.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={optimizedSrc(service.image, 640)} alt="" className="h-full w-full object-cover object-[50%_25%] opacity-70" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/10" />
-          <button onClick={onClose} className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-gray-700 hover:bg-white" aria-label="Close">
+          <button onClick={onClose} className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white hover:bg-black/80" aria-label="Close">
             <X className="h-4 w-4" />
           </button>
           <div className="absolute bottom-3 left-5 right-12 text-white">
@@ -155,14 +155,14 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
         <div className="overflow-y-auto p-5 sm:p-6">
           {done ? (
             <div className="py-2 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
-                <CheckCircle className="h-7 w-7 text-green-600" />
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-500/15">
+                <CheckCircle className="h-7 w-7 text-green-400" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900">{site.settings.booking?.successMessage || 'Request received!'}</h3>
-              <p className="mt-1 text-gray-600">
-                Reference <span className="font-mono font-semibold text-gray-900">{done.enquiry.reference}</span>
+              <h3 className="text-lg font-bold text-white">{site.settings.booking?.successMessage || 'Request received!'}</h3>
+              <p className="mt-1 text-gray-400">
+                Reference <span className="font-mono font-semibold text-white">{done.enquiry.reference}</span>
               </p>
-              <p className="mb-5 mt-1 text-sm text-gray-500">
+              <p className="mb-5 mt-1 text-sm text-gray-400">
                 {opened ? 'WhatsApp has opened with your details — tap Send to reach us.' : 'Send your request on WhatsApp so we can confirm quickly.'}
                 {form.email && ' A copy is on its way to your inbox.'}
               </p>
@@ -171,15 +171,15 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
                   <MessageCircle className="h-5 w-5" /> {opened ? 'Open WhatsApp again' : 'Send on WhatsApp'}
                 </a>
               )}
-              <p className="mt-3 text-xs text-gray-500">{notice}</p>
-              <button onClick={onClose} className="mt-3 w-full py-2 font-medium text-gray-600 hover:text-fitness-primary">
+              <p className="mt-3 text-xs text-gray-400">{notice}</p>
+              <button onClick={onClose} className="mt-3 w-full py-2 font-medium text-gray-400 hover:text-fitness-primary">
                 Done
               </button>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="space-y-4">
               {canChooseMode && (
-                <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1" role="radiogroup" aria-label="Booking for">
+                <div className="grid grid-cols-2 gap-2 bg-black/40 p-1 ring-1 ring-white/10" role="radiogroup" aria-label="Booking for">
                   {(['individual', 'corporate'] as Mode[]).map((m) => (
                     <button
                       key={m}
@@ -187,7 +187,7 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
                       role="radio"
                       aria-checked={mode === m}
                       onClick={() => setMode(m)}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors ${mode === m ? 'bg-white text-fitness-primary shadow-sm' : 'text-gray-600'}`}
+                      className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors ${mode === m ? 'bg-fitness-primary text-white' : 'text-gray-400 hover:text-white'}`}
                     >
                       {m === 'individual' ? <User className="h-4 w-4" /> : <Building2 className="h-4 w-4" />}
                       {m === 'individual' ? 'Just me / friends' : 'Company / group'}
@@ -198,27 +198,27 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
 
               {packages.length > 0 && (
                 <fieldset>
-                  <legend className="mb-1.5 text-sm font-medium text-gray-700">Package</legend>
+                  <legend className="mb-1.5 text-sm font-medium text-gray-300">Package</legend>
                   <div className="grid gap-2">
                     {packages.map((p) => (
                       <label
                         key={p.id}
-                        className={`flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-3 text-sm transition-colors ${packageId === p.id ? 'border-fitness-primary bg-fitness-primary/5' : 'border-gray-200 hover:border-gray-300'}`}
+                        className={`flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-3 text-sm transition-colors ${packageId === p.id ? 'border-fitness-primary bg-fitness-primary/10' : 'border-white/10 hover:border-white/25'}`}
                       >
                         <span className="flex items-start gap-2">
                           <input type="radio" name="package" checked={packageId === p.id} onChange={() => setPackageId(p.id)} className="mt-0.5 accent-[#FF6B35]" />
                           <span>
-                            <span className="block font-semibold text-gray-900">
+                            <span className="block font-semibold text-white">
                               {p.name} {p.popular && <span className="ml-1 rounded-full bg-fitness-primary px-2 py-0.5 text-[10px] font-bold uppercase text-white">Popular</span>}
                             </span>
-                            {p.description && <span className="block text-gray-500">{p.description}</span>}
+                            {p.description && <span className="block text-gray-400">{p.description}</span>}
                           </span>
                         </span>
-                        <span className="shrink-0 font-semibold text-gray-900">{priceLabelFor(p)}</span>
+                        <span className="shrink-0 font-semibold text-white">{priceLabelFor(p)}</span>
                       </label>
                     ))}
                   </div>
-                  {errors.packageId && <p className="mt-1 text-xs font-medium text-red-600">{errors.packageId}</p>}
+                  {errors.packageId && <p className="mt-1 text-xs font-medium text-red-400">{errors.packageId}</p>}
                 </fieldset>
               )}
 
@@ -256,18 +256,18 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
               </F>
 
               {service.bookingRequirements && (
-                <p className="flex items-start gap-2 rounded-xl bg-gray-50 p-3 text-xs text-gray-600">
+                <p className="flex items-start gap-2 bg-white/5 p-3 text-xs text-gray-400">
                   <Info className="mt-0.5 h-4 w-4 shrink-0" /> {service.bookingRequirements}
                 </p>
               )}
 
               <div className="flex items-center justify-between rounded-xl bg-fitness-primary/5 px-4 py-3 text-sm">
-                <span className="text-gray-600">{estimate ? 'Estimated total' : 'Price'}</span>
-                <span className="font-bold text-gray-900">{estimate ? formatKES(estimate) : mode === 'corporate' ? 'Tailored quote' : priceLabelFor(pricing)}</span>
+                <span className="text-gray-400">{estimate ? 'Estimated total' : 'Price'}</span>
+                <span className="font-bold text-white">{estimate ? formatKES(estimate) : mode === 'corporate' ? 'Tailored quote' : priceLabelFor(pricing)}</span>
               </div>
 
               {error && (
-                <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error}
                 </div>
               )}
@@ -275,7 +275,7 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
                 {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <MessageCircle className="h-5 w-5" />}
                 {submitting ? 'Sending…' : mode === 'corporate' ? 'Request quote on WhatsApp' : 'Continue on WhatsApp'}
               </button>
-              <p className="text-center text-xs text-gray-500">{notice}</p>
+              <p className="text-center text-xs text-gray-400">{notice}</p>
             </form>
           )}
         </div>
@@ -288,11 +288,11 @@ export default function ServiceBookingModal({ service, initialPackageId, mode: i
 function F({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-gray-700">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-gray-300">
         {label} {hint && <span className="font-normal text-gray-400">({hint})</span>}
       </label>
       {children}
-      {error && <p className="mt-1 text-xs font-medium text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-red-400">{error}</p>}
     </div>
   )
 }

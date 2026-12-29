@@ -21,7 +21,7 @@ export default function PageHero({ badge, badgeIcon: Icon, title, subtitle, imag
   const last = words.pop();
 
   return (
-    <section className="px-3 pt-3 sm:px-4">
+    <section className="px-3 pt-6 sm:px-4 md:pt-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-xl bg-fitness-primary px-6 py-14 text-ink md:px-16 md:py-24">
         {imageUrl && (
           <>

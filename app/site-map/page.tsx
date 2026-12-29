@@ -30,7 +30,7 @@ function Group({ title, items }: { title: string; items: LinkItem[] }) {
       <ul className="space-y-2">
         {items.map((i) => (
           <li key={`${i.href}-${i.label}`}>
-            <Link href={i.href} className="font-medium text-gray-800 hover:text-fitness-primary hover:underline">{i.label}</Link>
+            <Link href={i.href} className="font-medium text-gray-200 hover:text-fitness-primary hover:underline">{i.label}</Link>
             {i.note && <span className="ml-2 text-sm text-gray-500">{i.note}</span>}
           </li>
         ))}
@@ -51,8 +51,8 @@ export default async function SiteMapPage() {
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16">
-      <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">Sitemap</h1>
-      <p className="mb-10 text-gray-600">Every page on the site, plus what’s on offer right now.</p>
+      <h1 className="mb-2 font-display text-3xl font-extrabold uppercase italic leading-[1.0] text-white md:text-5xl">Sitemap</h1>
+      <p className="mb-10 text-gray-400">Every page on the site, plus what’s on offer right now.</p>
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         <Group
           title="Train with us"
