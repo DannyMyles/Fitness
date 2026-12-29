@@ -16,7 +16,7 @@ import { testimonialService, Testimonial } from '@/app/api_services/testimonialS
 import { trainingService, Training } from '@/app/api_services/trainingService';
 import { appSettingsService } from '@/app/api_services/appSettingsService';
 
-const DEFAULT_ABOUT_IMAGE = '/images/026.JPG';
+const DEFAULT_ABOUT_IMAGE = '/images/trainer-arms-crossed.jpg';
 
 // Features data
 const features = [
