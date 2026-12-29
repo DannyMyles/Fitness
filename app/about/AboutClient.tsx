@@ -9,7 +9,7 @@ import CtaSection from '@/components/ui/CtaSection';
 import { appSettingsService, TeamMember } from '@/app/api_services/appSettingsService';
 import { usePageBanner } from '@/app/lib/usePageBanner';
 
-const DEFAULT_STORY_IMAGE = '/images/026.JPG';
+const DEFAULT_STORY_IMAGE = '/images/trainer-hoodie.jpg';
 
 export default function AboutClient() {
   const [animatedStats, setAnimatedStats] = useState({
