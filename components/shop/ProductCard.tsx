@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const quantity = hasHydrated ? inCart : 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-card-hover">
+    <article className="group flex flex-col overflow-hidden border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-card-hover">
       <Link href={href} className="relative block aspect-square overflow-hidden bg-gray-50">
         {main && (
           <img
@@ -117,7 +117,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <Link
             href={href}
             className={clsx(
-              'flex items-center justify-center gap-2 rounded-full border-2 border-gray-900 px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-900 hover:text-white',
+              'flex items-center justify-center gap-2 border-2 border-gray-900 px-4 py-2 text-xs font-bold uppercase tracking-wide text-gray-900 transition-colors hover:bg-gray-900 hover:text-white',
               !product.inStock && 'pointer-events-none opacity-50'
             )}
           >
@@ -126,12 +126,12 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className="hidden sm:inline">Choose options</span>
           </Link>
         ) : quantity > 0 ? (
-          <div className="flex items-center justify-between rounded-full bg-gray-100 p-1">
+          <div className="flex items-center justify-between bg-gray-100 p-1">
             <button
               type="button"
               aria-label="Remove one"
               onClick={() => setQuantity(product.id, quantity - 1, undefined, quickColor)}
-              className="rounded-full p-1.5 transition-colors hover:bg-white hover:text-fitness-primary"
+              className="p-1.5 transition-colors hover:bg-white hover:text-fitness-primary"
             >
               <Minus size={16} />
             </button>
@@ -140,7 +140,7 @@ export default function ProductCard({ product }: { product: Product }) {
               type="button"
               aria-label="Add one"
               onClick={() => addItem(product, 1, undefined, quickColor)}
-              className="rounded-full p-1.5 transition-colors hover:bg-white hover:text-fitness-primary"
+              className="p-1.5 transition-colors hover:bg-white hover:text-fitness-primary"
             >
               <Plus size={16} />
             </button>
@@ -150,7 +150,7 @@ export default function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={() => addItem(product, 1, undefined, quickColor)}
             disabled={!product.inStock}
-            className="flex items-center justify-center gap-2 rounded-full bg-fitness-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-fitness-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2 bg-fitness-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-fitness-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ShoppingCart size={16} />
             Add to Cart

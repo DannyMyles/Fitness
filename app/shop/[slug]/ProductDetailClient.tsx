@@ -244,7 +244,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   type="button"
                   onClick={() => setImageIndex(index)}
                   className={clsx(
-                    'h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white ring-2 transition',
+                    'h-16 w-16 shrink-0 overflow-hidden bg-white ring-2 transition',
                     index === imageIndex ? 'ring-fitness-primary' : 'ring-transparent opacity-60 hover:opacity-100'
                   )}
                 >
@@ -284,7 +284,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                         onMouseEnter={() => setImageIndex(index)}
                         onClick={() => setImageIndex(index)}
                         className={clsx(
-                          'aspect-square overflow-hidden rounded-lg border-2 bg-gray-50 transition-colors',
+                          'aspect-square overflow-hidden border-2 bg-gray-50 transition-colors',
                           index === imageIndex ? 'border-fitness-primary' : 'border-white/10 hover:border-gray-400'
                         )}
                       >
@@ -295,7 +295,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                 )}
 
                 <div
-                  className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden rounded-2xl bg-gray-50"
+                  className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden bg-gray-50"
                   onClick={() => setIsLightboxOpen(true)}
                   onMouseMove={onZoomMove}
                   onMouseLeave={() => setZoom(null)}
@@ -386,7 +386,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                         onBlur={() => setPreviewColor(undefined)}
                         onClick={() => chooseColor(color)}
                         className={clsx(
-                          'w-21 overflow-hidden rounded-xl border-2 bg-surface text-left transition-all',
+                          'w-21 overflow-hidden border-2 bg-surface text-left transition-all',
                           active ? 'border-fitness-primary shadow-[0_0_0_3px_rgba(255,107,53,0.15)]' : 'border-white/10 hover:border-gray-400'
                         )}
                       >
@@ -418,7 +418,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                       aria-checked={selectedSize === size}
                       onClick={() => { setSelectedSize(size); setValidationError(''); }}
                       className={clsx(
-                        'h-10 min-w-13 rounded-lg border-2 px-3 text-sm font-medium transition-colors',
+                        'h-10 min-w-13 border-2 px-3 text-sm font-medium transition-colors',
                         selectedSize === size
                           ? 'border-fitness-primary bg-fitness-primary/10 text-fitness-primary'
                           : 'border-white/20 text-gray-300 hover:border-gray-400',
@@ -442,7 +442,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
 
           {/* Buy box */}
           <aside className="lg:col-span-5 lg:col-start-8 xl:col-span-3 xl:col-start-10 xl:row-start-1">
-            <div className="rounded-2xl border border-white/10 bg-surface p-5 lg:sticky lg:top-24">
+            <div className="border border-white/10 bg-surface p-5 lg:sticky lg:top-24">
               <Price amount={product.price * quantity} size="md" className="!text-white" />
               {quantity > 1 && (
                 <p className="mt-1 text-xs text-gray-400">{quantity} × KES {product.price.toLocaleString()}</p>
@@ -463,7 +463,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
                   disabled={!product.inStock}
-                  className="rounded-lg border border-white/20 bg-surface py-1.5 text-white [color-scheme:dark] pl-3 pr-8 text-sm focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
+                  className="border border-white/20 bg-surface py-1.5 text-white [color-scheme:dark] pl-3 pr-8 text-sm focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
                 >
                   {Array.from({ length: MAX_QUANTITY }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -472,7 +472,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
               </label>
 
               {validationError && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+                <div className="mt-4 flex items-center gap-2 border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
                   <AlertCircle size={16} className="shrink-0" />
                   {validationError}
                 </div>
@@ -483,7 +483,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   type="button"
                   onClick={() => handleAddToCart(false)}
                   disabled={!product.inStock}
-                  className="flex items-center justify-center gap-2 rounded-full bg-fitness-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-fitness-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 bg-fitness-primary px-5 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-fitness-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {justAdded ? <Check size={18} /> : <ShoppingCart size={18} />}
                   {addLabel}
@@ -492,7 +492,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
                   type="button"
                   onClick={() => handleAddToCart(true)}
                   disabled={!product.inStock}
-                  className="flex items-center justify-center gap-2 rounded-full border-2 border-white px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 border-2 border-white px-5 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Zap size={18} />
                   Buy Now
@@ -510,7 +510,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
 
         <section className="mt-14 border-t border-white/10 pt-8">
           <h2 className="mb-4 text-xl font-semibold text-white">Product details</h2>
-          <dl className="max-w-2xl divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 text-sm">
+          <dl className="max-w-2xl divide-y divide-white/10 overflow-hidden border border-white/10 text-sm">
             {details.map(([label, value]) => (
               <div key={label} className="grid grid-cols-3 gap-4 px-4 py-3">
                 <dt className="font-semibold text-gray-300">{label}</dt>
@@ -544,7 +544,7 @@ export default function ProductDetailClient({ slug, initialColor }: { slug: stri
           type="button"
           onClick={() => handleAddToCart(false)}
           disabled={!product.inStock}
-          className="flex shrink-0 items-center gap-2 rounded-full bg-fitness-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="flex shrink-0 items-center gap-2 bg-fitness-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white disabled:opacity-50"
         >
           {justAdded ? <Check size={16} /> : <ShoppingCart size={16} />}
           {justAdded ? 'Added' : 'Add to Cart'}

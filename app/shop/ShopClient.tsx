@@ -117,7 +117,7 @@ export default function ShopClient() {
       {/* Hero Section — bento panel */}
       <section className="pt-3 pb-2 md:pb-4">
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="relative rounded-xl overflow-hidden bg-ink px-6 py-8 md:px-16 md:py-20">
+          <div className="relative overflow-hidden bg-ink px-6 py-8 md:px-16 md:py-20">
             <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rotate-45 bg-fitness-primary/90" aria-hidden />
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7">
@@ -249,7 +249,7 @@ export default function ShopClient() {
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as SortKey)}
-                    className="rounded-full border border-gray-200 bg-white py-2 pl-3 pr-8 text-sm font-medium text-gray-800 focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
+                    className="border border-white/15 bg-surface text-white [color-scheme:dark] py-2 pl-3 pr-8 text-sm font-medium text-gray-800 focus:border-fitness-primary focus:outline-none focus:ring-2 focus:ring-fitness-primary/30"
                   >
                     {(Object.keys(SORTS) as SortKey[]).map((key) => (
                       <option key={key} value={key}>{SORTS[key].label}</option>
