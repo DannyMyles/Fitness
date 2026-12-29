@@ -65,9 +65,9 @@ function ImageListField({ label, hint, value, onChange, max = 6, className }: { 
   const [uploading, setUploading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const onFiles = async (files: FileList) => {
+  const onFiles = async (files: File[]) => {
     const room = max - value.length
-    const picked = Array.from(files).slice(0, Math.max(0, room))
+    const picked = files.slice(0, Math.max(0, room))
     if (picked.length === 0) return
     const oversize = picked.find((f) => f.size > MAX_IMAGE_BYTES)
     if (oversize) {
@@ -132,9 +132,9 @@ function ImageListField({ label, hint, value, onChange, max = 6, className }: { 
         accept="image/jpeg,image/png,image/webp,image/gif"
         className="hidden"
         onChange={(e) => {
-          const files = e.target.files
+          const files = Array.from(e.target.files ?? [])
           e.target.value = ''
-          if (files && files.length) onFiles(files)
+          if (files.length) onFiles(files)
         }}
       />
     </Field>
