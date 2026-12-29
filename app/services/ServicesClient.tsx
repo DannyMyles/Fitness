@@ -8,6 +8,7 @@ import CtaSection from '@/components/ui/CtaSection';
 import EmptyState from '@/components/ui/EmptyState';
 import { Training, trainingService } from '@/app/api_services/trainingService';
 import { usePageBanner } from '@/app/lib/usePageBanner';
+import { optimizedSrc } from '@/app/lib/imageSrc';
 
 const iconMap: Record<string, LucideIcon> = { Dumbbell, Heart, Zap, Clock, Users, Award, Star, CheckCircle };
 
@@ -18,26 +19,29 @@ const processSteps = [
   { step: '04', title: 'Results', description: 'Achieve your goals and maintain your new healthy lifestyle.' }
 ];
 
-export default function ServicesClient() {
+// Corporate-only offerings live on /corporate.
+const forThisPage = (list: Training[]) => trainingService.sortForDisplay(list).filter((t) => t.audience !== 'corporate');
+
+export default function ServicesClient({ initialTrainings }: { initialTrainings: Training[] | null }) {
   const banner = usePageBanner('services');
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const [trainings, setTrainings] = useState<Training[]>([]);
-  const [isLoadingTrainings, setIsLoadingTrainings] = useState(true);
+  const [trainings, setTrainings] = useState<Training[]>(() => (initialTrainings ? forThisPage(initialTrainings) : []));
+  const [isLoadingTrainings, setIsLoadingTrainings] = useState(!initialTrainings);
   const [trainingsError, setTrainingsError] = useState('');
-
 
   const fetchTrainings = () => {
     setIsLoadingTrainings(true);
     setTrainingsError('');
     trainingService
       .getAllTrainings()
-      .then((response) => setTrainings(trainingService.sortForDisplay(response.trainings)))
+      .then((response) => setTrainings(forThisPage(response.trainings)))
       .catch(() => setTrainingsError('Could not load services. Please check back shortly.'))
       .finally(() => setIsLoadingTrainings(false));
   };
 
   useEffect(() => {
-    fetchTrainings();
+    if (!initialTrainings) fetchTrainings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -99,7 +103,7 @@ export default function ServicesClient() {
               >
                 <div className="relative h-52 overflow-hidden">
                   <img
-                    src={training.image}
+                    src={optimizedSrc(training.image, 828)}
                     alt={training.title}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
                   />

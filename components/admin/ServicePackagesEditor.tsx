@@ -3,14 +3,19 @@
 import { Plus, X, Package as PackageIcon } from 'lucide-react'
 import type { ServicePackage } from '@/app/api_services/trainingService'
 
+// A package being edited in the admin may not have an id yet — the backend
+// assigns one on create and matches by id on update.
+type PackageDraft = Omit<ServicePackage, 'id'> & { id?: number }
+
 interface ServicePackagesEditorProps {
-  packages: ServicePackage[]
-  onChange: (packages: ServicePackage[]) => void
+  packages: PackageDraft[]
+  onChange: (packages: PackageDraft[]) => void
 }
 
-const emptyPackage = (): ServicePackage => ({
+const emptyPackage = (): PackageDraft => ({
   name: '',
   priceAmount: null,
+  pricingType: 'fixed',
   features: [''],
   popular: false,
   active: true,

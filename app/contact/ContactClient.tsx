@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Phone, Mail, MapPin, Clock, Send,
@@ -11,11 +11,34 @@ import {
 import { FaWhatsapp, FaTiktok } from "react-icons/fa6";
 import PageHero from '@/components/ui/PageHero';
 import { usePageBanner } from '@/app/lib/usePageBanner';
+import { useSite, useWhatsApp } from '@/components/site/SiteProvider';
+import { telHref } from '@/app/lib/site';
+import { newRequestId } from '@/app/lib/enquiries';
+
+interface Faq { id: number; question: string; answer: string; category: string | null }
 
 const PHONE_REGEX = /^\+?[0-9\s-]{7,20}$/;
 
 export default function ContactClient() {
   const banner = usePageBanner('contact');
+  const site = useSite();
+  const whatsappLink = useWhatsApp();
+  const [reference, setReference] = useState('');
+  const [serviceNames, setServiceNames] = useState<string[]>([]);
+  const [faqs, setFaqs] = useState<Faq[]>([]);
+  const requestId = useRef(newRequestId());
+
+  useEffect(() => {
+    fetch('/api/v1/trainings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setServiceNames((d.trainings ?? []).map((t: { title: string }) => t.title)))
+      .catch(() => {});
+    fetch('/api/v1/faqs')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setFaqs(d.faqs ?? []))
+      .catch(() => {});
+  }, []);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -42,7 +65,7 @@ export default function ContactClient() {
       const res = await fetch('/api/v1/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, requestId: requestId.current }),
       });
 
       if (!res.ok) {
@@ -50,6 +73,9 @@ export default function ContactClient() {
         throw new Error(data.error || data.message || 'Failed to send message');
       }
 
+      const data = await res.json().catch(() => ({}));
+      setReference(data.reference ?? '');
+      requestId.current = newRequestId();
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', service: '', message: '' });
     } catch (err: any) {
@@ -60,46 +86,37 @@ export default function ContactClient() {
   };
 
   const contactInfo = [
-    {
+    site.contactPhone && {
       icon: Phone,
       title: 'Phone',
-      details: ['+254 701 437 959'],
-      link: 'tel:+254701437959',
+      details: [site.contactPhone],
+      link: telHref(site.contactPhone) ?? '#',
       color: 'from-orange-500 to-red-500'
     },
-    {
+    site.contactEmail && {
       icon: Mail,
       title: 'Email',
-      details: ['markotundo777@gmail.com', 'bookings@marksila254.com'],
-      link: 'mailto:markotundo777@gmail.com',
+      details: [site.contactEmail, site.settings.secondaryEmail].filter(Boolean) as string[],
+      link: `mailto:${site.contactEmail}`,
       color: 'from-green-500 to-emerald-500'
     },
-    {
+    site.location && {
       icon: MapPin,
       title: 'Location',
-      details: ['Nairobi, Kenya'],
-      link: '#',
+      details: [site.location],
+      link: site.settings.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.location)}`,
       color: 'from-blue-500 to-indigo-500'
     },
-    {
+    site.settings.hours && {
       icon: Clock,
       title: 'Working Hours',
-      details: ['Mon - Sat: 6:00 AM - 9:00 PM', 'Sunday: 8:00 AM - 2:00 PM'],
+      details: [site.settings.hours],
       link: '#',
       color: 'from-yellow-500 to-orange-500'
     }
-  ];
+  ].filter(Boolean) as { icon: typeof Phone; title: string; details: string[]; link: string; color: string }[];
 
-  const services = [
-    'Personal Training',
-    'Group Classes',
-    'Online Training',
-    'Nutrition Coaching',
-    'Weight Loss Program',
-    'Muscle Building',
-    'Corporate Fitness',
-    'Other'
-  ];
+  const services = [...serviceNames, 'Other'];
 
   return (
     <div className="pt-0">
@@ -160,6 +177,11 @@ export default function ContactClient() {
                   <p className="text-gray-400 mb-6">
                     Thank you for reaching out. I'll get back to you as soon as possible.
                   </p>
+                  {reference && (
+                    <p className="-mt-3 mb-6 text-sm text-gray-500">
+                      Your reference: <span className="font-mono font-semibold text-gray-800">{reference}</span>
+                    </p>
+                  )}
                   <button
                     onClick={() => setSubmitted(false)}
                     className="btn-primary"
@@ -274,7 +296,7 @@ export default function ContactClient() {
                   <div className="w-10 h-1 bg-white/40 mb-6" />
                   <div className="space-y-4">
                     <a
-                      href="https://wa.me/254701437959"
+                      href={whatsappLink(`Hi ${site.name}! I have a question.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 p-4 bg-fitness-dark transition-colors duration-300 hover:bg-black"
@@ -369,6 +391,33 @@ export default function ContactClient() {
           </div>
         </div>
       </section>
+
+      {faqs.length > 0 && (
+        <section className="py-20 section-tint">
+          <div className="container mx-auto max-w-3xl px-4">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 badge justify-center mb-4">
+                <MessageCircle size={16} />
+                <span>FAQ</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-display font-extrabold uppercase italic leading-[1.0] text-white">
+                Questions, <span className="text-fitness-primary">Answered</span>
+              </h2>
+            </div>
+            <div className="divide-y divide-white/10 border border-white/10 bg-[#0E0E0E]">
+              {faqs.map((f) => (
+                <details key={f.id} className="group p-5 sm:p-6 open:bg-fitness-primary/5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <ArrowRight size={18} className="shrink-0 text-fitness-primary transition-transform group-open:rotate-90" />
+                  </summary>
+                  <p className="mt-3 whitespace-pre-line text-gray-400">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

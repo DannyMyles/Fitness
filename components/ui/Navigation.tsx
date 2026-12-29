@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronDown, LogOut, Mail, Menu, MessageCircle, Phone, Sh
 import { useCartStore } from '@/app/lib/cartStore';
 import { whatsappLink } from '@/app/lib/backend';
 
+// The logo links home; About, Gallery and Blog live in the footer.
 const links = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
@@ -18,6 +19,7 @@ const links = [
 
 const moreLinks = [
   { name: 'About', href: '/about' },
+  { name: 'Corporate', href: '/corporate' },
   { name: 'Events', href: '/events' },
   { name: 'Gallery', href: '/gallery' },
   { name: 'Blog', href: '/blog' },
