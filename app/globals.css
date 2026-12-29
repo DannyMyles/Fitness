@@ -1436,3 +1436,16 @@ html.js .reveal:not(.is-visible) {
   html.js .reveal:not(.is-visible) { opacity: 1; transform: none; }
   .reveal { transition: none; }
 }
+
+/* Home hero: each slide slowly zooms toward its centre while it is shown. */
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+.hero-zoom {
+  animation: hero-zoom 7s ease-out forwards;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom { animation: none; }
+}
