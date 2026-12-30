@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import EventDetailClient from './EventDetailClient';
 import { EventItem } from '@/app/api_services/eventService';
 import { backendFetch } from '@/app/lib/backend';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${event.title} | Marksila254`,
         description: event.description,
         url: `/events/${slug}`,
-        images: event.image ? [{ url: event.image }] : undefined,
+        images: event.image ? [{ url: event.image }] : SHARE_IMAGES,
       },
     };
   } catch {

@@ -6,6 +6,7 @@ import AuthProvider from "./providers/AuthProvider";
 import RevealObserver from "@/components/ui/RevealObserver";
 import { SiteProvider } from "@/components/site/SiteProvider";
 import { getSite } from "@/app/lib/site";
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 const kumbhSans = Kumbh_Sans({
   subsets: ["latin"],
@@ -36,8 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: { icon: '/images/logo.svg' },
     manifest: '/site.webmanifest',
     robots: { index: true, follow: true },
-    openGraph: { type: 'website', siteName: name, title, description, url: APP_URL, locale: 'en_KE' },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { type: 'website', siteName: name, title, description, url: APP_URL, locale: 'en_KE', images: SHARE_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: SHARE_IMAGES.map((i) => i.url) },
   };
 }
 

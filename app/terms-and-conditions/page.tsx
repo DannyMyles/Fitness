@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FileText } from 'lucide-react';
 import LegalPageLayout from '@/components/ui/LegalPageLayout';
 import { getSite, telHref } from '@/app/lib/site';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     'The terms that govern your use of the Marksila254 website, training services, event bookings, and the Mark 254 Active Wear shop.',
   alternates: { canonical: '/terms-and-conditions' },
   openGraph: {
+    images: SHARE_IMAGES,
     title: 'Terms & Conditions | Marksila254',
     description:
       'The terms that govern your use of the Marksila254 website, training services, event bookings, and the Mark 254 Active Wear shop.',

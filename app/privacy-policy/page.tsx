@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ShieldCheck } from 'lucide-react';
 import LegalPageLayout from '@/components/ui/LegalPageLayout';
 import { getSite, telHref } from '@/app/lib/site';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     'How Marksila254 collects, uses, and protects your personal information across our website, shop, and event bookings.',
   alternates: { canonical: '/privacy-policy' },
   openGraph: {
+    images: SHARE_IMAGES,
     title: 'Privacy Policy | Marksila254',
     description:
       'How Marksila254 collects, uses, and protects your personal information across our website, shop, and event bookings.',

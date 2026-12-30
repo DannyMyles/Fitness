@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProductDetailClient from './ProductDetailClient';
 import { productService } from '@/app/api_services/productService';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${product.name} | Marksila254`,
         description: product.description,
         url: `/shop/${slug}`,
-        images: product.images[0] ? [{ url: product.images[0] }] : undefined,
+        images: product.images[0] ? [{ url: product.images[0] }] : SHARE_IMAGES,
       },
     };
   } catch {

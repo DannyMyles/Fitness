@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { RefreshCw } from 'lucide-react';
 import LegalPageLayout from '@/components/ui/LegalPageLayout';
 import { getSite, telHref } from '@/app/lib/site';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 export const metadata: Metadata = {
   title: 'Refund & Returns Policy',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     'Our policy on returns, exchanges, cancellations, and refunds for Mark 254 Active Wear shop orders and event bookings.',
   alternates: { canonical: '/refund-policy' },
   openGraph: {
+    images: SHARE_IMAGES,
     title: 'Refund & Returns Policy | Marksila254',
     description:
       'Our policy on returns, exchanges, cancellations, and refunds for Mark 254 Active Wear shop orders and event bookings.',

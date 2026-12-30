@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Cookie } from 'lucide-react';
 import LegalPageLayout from '@/components/ui/LegalPageLayout';
 import { getSite, telHref } from '@/app/lib/site';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     'How Marksila254 uses cookies and similar technologies like local storage to keep you signed in and remember your shopping cart.',
   alternates: { canonical: '/cookie-policy' },
   openGraph: {
+    images: SHARE_IMAGES,
     title: 'Cookie Policy | Marksila254',
     description:
       'How Marksila254 uses cookies and similar technologies like local storage to keep you signed in and remember your shopping cart.',

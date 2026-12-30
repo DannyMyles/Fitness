@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BlogPostClient from './BlogPostClient';
 import { blogService } from '@/app/api_services/blogService';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${blog.title} | Marksila254`,
         description: blog.excerpt,
         url: `/blog/${slug}`,
-        images: blog.imageInfo?.hasImage ? [{ url: blogService.getBlogImageUrl(blog) }] : undefined,
+        images: blog.imageInfo?.hasImage ? [{ url: blogService.getBlogImageUrl(blog) }] : SHARE_IMAGES,
       },
     };
   } catch {

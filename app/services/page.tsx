@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import ServicesClient from './ServicesClient';
 import { backendFetch } from '@/app/lib/backend';
 import type { Training } from '@/app/api_services/trainingService';
+import { SHARE_IMAGES } from '@/app/lib/shareImage';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     'Personal training, group classes, nutrition coaching, and more with Marksila254 in Nairobi. Professional fitness services tailored to your goals.',
   alternates: { canonical: '/services' },
   openGraph: {
+    images: SHARE_IMAGES,
     title: 'Training Services | Marksila254',
     description:
       'Personal training, group classes, nutrition coaching, and more — professional fitness services tailored to your goals.',
